@@ -148,7 +148,7 @@ export default function Stats() {
         overlayClassName="bg-green-abyss/78"
       />
 
-      <section className="bg-gradient-to-b from-green-deep to-green-abyss pb-24 md:pb-32">
+      <section className="max-w-full overflow-x-clip bg-gradient-to-b from-green-deep to-green-abyss pb-24 md:pb-32">
         <StatsMarketSection t={t} reducedMotion={reducedMotion} />
       </section>
     </>

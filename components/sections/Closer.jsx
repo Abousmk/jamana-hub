@@ -71,7 +71,7 @@ export default function Closer() {
         variants={reducedMotion ? {} : stagger}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-10% 0px" }}
+        viewport={{ once: true, margin: "-5% 0px" }}
         className="relative z-10 mx-auto flex max-w-[760px] flex-col items-center text-center"
       >
         <GoldLine progress={scrollYProgress} reducedMotion={reducedMotion} />

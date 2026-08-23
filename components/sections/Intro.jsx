@@ -25,12 +25,12 @@ export default function Intro() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section id="intro" className="bg-green-abyss">
+    <section id="intro" className="max-w-full overflow-x-clip bg-green-abyss">
       <motion.div
         variants={reducedMotion ? {} : stagger}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-8% 0px" }}
+        viewport={{ once: true, margin: "-5% 0px" }}
         className="mx-auto max-w-[760px] px-5 py-20 text-center md:px-8 md:py-28"
       >
         <motion.div variants={reducedMotion ? staticFade : fadeUp}>

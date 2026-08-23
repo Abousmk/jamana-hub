@@ -8,7 +8,7 @@ export default function HomeView() {
   return (
     <>
       <Navbar />
-      <main className="w-full">
+      <main className="w-full max-w-full overflow-x-clip">
         <Hero />
         <BentoHub />
         <Testimonials />

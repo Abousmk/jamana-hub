@@ -13,12 +13,12 @@ export default function PostulerView() {
   return (
     <>
       <Navbar />
-      <main className="flex min-h-screen flex-col bg-green-abyss pt-16 md:pt-[4.5rem]">
-        <div className="flex flex-1 flex-col items-center px-5 py-8 md:px-8">
-          <h1 className="font-display text-3xl tracking-[-0.02em] text-cream md:text-4xl">
+      <main className="section-solid relative flex min-h-screen max-w-full flex-col overflow-x-clip pt-16 md:pt-[4.5rem]">
+        <div className="section-breath-content flex flex-1 flex-col items-center py-8">
+          <h1 className="type-h2 title-display max-w-full text-center">
             {t.postuler.title}
           </h1>
-          <div className="mt-8 w-full max-w-2xl rounded-2xl border border-green-line bg-green-deep px-3 py-4 sm:px-5 sm:py-6">
+          <div className="mt-8 w-full min-w-0 max-w-2xl overflow-x-clip rounded-2xl border border-green-line bg-green-deep px-3 py-4 sm:px-5 sm:py-6">
             <TallyEmbed title={t.postuler.title} />
           </div>
           <Link

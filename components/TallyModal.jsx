@@ -60,7 +60,7 @@ function TallyModalOverlay() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reducedMotion ? 0 : 0.3, ease: EASE }}
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-green-abyss/90 p-0 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[100] flex items-end justify-center overflow-x-clip bg-green-abyss/90 p-0 sm:items-center sm:p-6"
           onClick={close}
         >
           <motion.div
@@ -68,7 +68,7 @@ function TallyModalOverlay() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reducedMotion ? 0 : 40 }}
             transition={{ duration: reducedMotion ? 0 : 0.4, ease: EASE }}
-            className="relative flex h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-green-line bg-green-deep sm:h-[85vh] sm:rounded-2xl"
+            className="relative flex h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-green-line bg-green-deep pb-[env(safe-area-inset-bottom,0px)] sm:h-[85vh] sm:rounded-2xl sm:pb-0"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex shrink-0 items-center justify-between border-b border-green-line px-5 py-4">
@@ -90,7 +90,7 @@ function TallyModalOverlay() {
               key={lang}
               src={embedSrc}
               title={t.tally.title}
-              className="min-h-0 flex-1 w-full border-0"
+              className="min-h-0 w-full max-w-full flex-1 border-0"
               loading="lazy"
             />
           </motion.div>

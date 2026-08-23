@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { EASE, fadeUp } from "@/lib/motion";
+import { EDITORIAL_DURATION, EDITORIAL_EASE, fadeUp } from "@/lib/motion";
 import { useLang } from "@/lib/i18n";
 import { withLocale } from "@/lib/locale";
 import { useMotionActive } from "@/lib/useMotionActive";
@@ -23,7 +23,7 @@ const staticFade = {
   show: { opacity: 1, y: 0 },
 };
 
-function DelayedFade({ delay, children, disableMotion, motionKey }) {
+function DelayedFade({ delay, children, disableMotion, motionKey, className }) {
   return (
     <motion.div
       key={motionKey}
@@ -31,8 +31,9 @@ function DelayedFade({ delay, children, disableMotion, motionKey }) {
       initial={disableMotion ? "show" : "hidden"}
       animate="show"
       transition={
-        disableMotion ? undefined : { delay, duration: 0.7, ease: EASE }
+        disableMotion ? { duration: 0, delay: 0 } : { delay, duration: EDITORIAL_DURATION, ease: EDITORIAL_EASE }
       }
+      className={className}
     >
       {children}
     </motion.div>
@@ -62,7 +63,7 @@ function HeroTitle({ text, className, delay, disableMotion, motionKey, lang }) {
       variants={fadeUp}
       initial="hidden"
       animate="show"
-      transition={{ delay, duration: 0.7, ease: EASE }}
+      transition={{ delay, duration: EDITORIAL_DURATION, ease: EDITORIAL_EASE }}
       className={className}
     >
       {words.map((word, i) => (
@@ -78,14 +79,14 @@ function HeroTitle({ text, className, delay, disableMotion, motionKey, lang }) {
 function HeroCoords({ label, value, align = "left" }) {
   return (
     <div
-      className={`flex max-w-[9.5rem] flex-col gap-1 sm:max-w-none ${
+      className={`flex min-w-0 max-w-full flex-col gap-1 ${
         align === "right" ? "items-end text-right" : "items-start text-left"
       }`}
     >
-      <span className="font-util text-[0.625rem] uppercase tracking-[0.2em] text-cream/65 md:text-[0.6875rem]">
+      <span className="type-small uppercase tracking-[0.25em]">
         {label}
       </span>
-      <span className="font-util text-[0.625rem] uppercase tracking-[0.2em] text-cream/65 md:text-[0.6875rem]">
+      <span className="type-small max-w-full break-words uppercase tracking-[0.25em]">
         {value}
       </span>
     </div>
@@ -112,7 +113,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-transparent"
+      className="relative flex min-h-[100dvh] w-full max-w-full flex-col overflow-x-clip overflow-y-hidden bg-transparent"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <HeroBackgroundFallback animate={motionActive} isDesktop={isDesktop} />
@@ -124,33 +125,33 @@ export default function Hero() {
         ) : null}
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 pt-16 text-center sm:px-6 md:px-8">
+      <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col items-center justify-center px-page pt-16 text-center">
         <Emblem variant="hero" />
 
-        <DelayedFade delay={0.45} disableMotion={disableMotion} motionKey={motionKey}>
+        <DelayedFade delay={0} disableMotion={disableMotion} motionKey={motionKey}>
           <SectionEyebrow className="mt-7">{t.hero.eyebrow}</SectionEyebrow>
         </DelayedFade>
 
         <HeroTitle
           text={t.hero.title}
           lang={lang}
-          delay={0.55}
+          delay={0.06}
           disableMotion={disableMotion}
           motionKey={motionKey}
-          className="title-display text-balance mt-4 font-display text-[clamp(2rem,7vw,4.5rem)] font-normal leading-[1.12] tracking-[-0.02em] drop-shadow-[0_2px_20px_rgba(10,28,21,0.75)]"
+          className="title-display text-balance mt-4 max-w-full font-display text-[clamp(2rem,7vw,4.5rem)] font-normal leading-[1.12] tracking-[-0.02em] drop-shadow-[0_2px_20px_rgba(10,28,21,0.75)]"
         />
 
-        <DelayedFade delay={0.85} disableMotion={disableMotion} motionKey={motionKey}>
-          <p className="text-pretty mt-5 max-w-[70ch] font-body text-base leading-[1.65] text-cream/80 md:text-lg">
+        <DelayedFade delay={0.12} disableMotion={disableMotion} motionKey={motionKey}>
+          <p className="type-lede type-measure text-pretty mt-6 max-w-[70ch] text-center">
             {t.hero.subtitle}
           </p>
         </DelayedFade>
 
-        <DelayedFade delay={1.0} disableMotion={disableMotion} motionKey={motionKey}>
+        <DelayedFade delay={0.18} disableMotion={disableMotion} motionKey={motionKey}>
           <div className="mt-8 flex w-full justify-center sm:mt-9">
             <Link
               href={withLocale("/postuler", lang)}
-              className="inline-flex min-h-11 w-full max-w-sm items-center justify-center gap-2 rounded-full border border-gold/40 bg-transparent px-6 py-3 font-util text-[0.75rem] uppercase tracking-[0.25em] text-cream/90 transition-[background-color,color,border-color,transform] duration-300 hover:border-gold hover:bg-gold hover:text-green-abyss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss active:scale-[0.98] sm:w-auto sm:max-w-none sm:px-7 sm:text-[0.8125rem]"
+              className="inline-flex min-h-11 w-full min-w-0 max-w-sm items-center justify-center gap-2 rounded-full border border-gold/40 bg-transparent px-5 py-3 text-center font-util text-[0.75rem] uppercase tracking-[0.14em] text-cream/90 transition-[background-color,color,border-color,transform] duration-300 hover:border-gold hover:bg-gold hover:text-green-abyss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss active:scale-[0.98] sm:w-auto sm:max-w-none sm:px-7 sm:tracking-[0.25em] sm:text-[0.8125rem]"
             >
               <span>{t.hero.ctaPrimary}</span>
               <span aria-hidden="true" className="text-[0.9em]">
@@ -161,19 +162,17 @@ export default function Hero() {
         </DelayedFade>
       </div>
 
-      <div className="relative z-10 mt-auto shrink-0 px-4 pb-6 pt-[4.5rem] sm:px-6 sm:pt-20 md:px-8">
-        <div className="relative mx-auto flex max-w-[1400px] items-end justify-between gap-3 sm:gap-4">
-          <DelayedFade delay={1.15} disableMotion={disableMotion} motionKey={motionKey}>
+      <div className="relative z-10 mt-auto w-full min-w-0 shrink-0 px-page pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] pt-[4.5rem] sm:pt-20">
+        <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 sm:gap-4">
+          <DelayedFade delay={0.22} disableMotion={disableMotion} motionKey={motionKey} className="min-w-0">
             <HeroCoords label={t.hero.coordMontrealLabel} value={t.hero.coordMontreal} />
           </DelayedFade>
 
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2">
-            <DelayedFade delay={1.2} disableMotion={disableMotion} motionKey={motionKey}>
-              <HeroScrollArrow label={t.hero.scrollLabel} />
-            </DelayedFade>
-          </div>
+          <DelayedFade delay={0.25} disableMotion={disableMotion} motionKey={motionKey} className="min-w-0 justify-self-center">
+            <HeroScrollArrow label={t.hero.scrollLabel} />
+          </DelayedFade>
 
-          <DelayedFade delay={1.15} disableMotion={disableMotion} motionKey={motionKey}>
+          <DelayedFade delay={0.22} disableMotion={disableMotion} motionKey={motionKey} className="min-w-0">
             <HeroCoords
               align="right"
               label={t.hero.coordMeccaLabel}

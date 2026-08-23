@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { EASE, fadeUp, staticFade } from "@/lib/motion";
+import { editorialViewport, fadeUp, staticFade } from "@/lib/motion";
 import { useLang } from "@/lib/i18n";
 import { withLocale } from "@/lib/locale";
 
@@ -11,7 +11,7 @@ const inputClass =
   "w-full rounded-lg border border-green-line bg-green-abyss px-4 py-3 font-body text-sm text-cream placeholder:text-cream/35 transition-[border-color,opacity] duration-300 focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-deep";
 
 const labelClass =
-  "mb-1.5 block font-util text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-gold/80";
+  "type-eyebrow mb-1.5 block";
 
 function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -95,12 +95,14 @@ export default function MediaContactForm() {
       variants={reducedMotion ? staticFade : fadeUp}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-8% 0px" }}
-      transition={reducedMotion ? undefined : { duration: 0.7, ease: EASE }}
-      className="mt-14 w-full rounded-xl border border-gold/20 bg-green-deep p-6 text-left md:mt-16 md:p-8"
+      viewport={editorialViewport}
+      transition={reducedMotion ? { duration: 0, delay: 0 } : undefined}
+      className="mt-14 w-full min-w-0 max-w-2xl overflow-x-clip rounded-xl border border-gold/20 bg-green-deep p-5 text-left sm:p-6 md:mt-16 md:p-8"
     >
-      <h2 className="font-display text-xl text-cream md:text-2xl">{c.title}</h2>
-      <p className="mt-3 font-body text-sm leading-relaxed text-cream/70 md:text-base">
+      <h2 className="font-display text-[clamp(1.35rem,2.5vw,1.75rem)] leading-tight text-cream">
+        {c.title}
+      </h2>
+      <p className="type-body type-measure type-stack-copy">
         {c.intro}
       </p>
 
@@ -190,7 +192,7 @@ export default function MediaContactForm() {
           />
           <label
             htmlFor="contact-consent"
-            className="font-body text-sm leading-relaxed text-cream/70"
+            className="type-body [overflow-wrap:anywhere]"
           >
             {c.consent.before}
             <Link

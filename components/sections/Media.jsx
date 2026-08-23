@@ -12,7 +12,7 @@ export default function Media() {
   return (
     <section
       id="media"
-      className="bg-gradient-to-b from-green-abyss via-green-abyss to-green-deep px-5 py-24 md:px-8 md:py-32"
+      className="max-w-full overflow-x-clip bg-gradient-to-b from-green-abyss via-green-abyss to-green-deep px-5 py-24 md:px-8 md:py-32"
     >
       <motion.div
         variants={reducedMotion ? {} : softStagger}

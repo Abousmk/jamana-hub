@@ -45,7 +45,7 @@ export default function Navbar() {
       variants={disableMotion ? staticNav : navSlide}
       initial={disableMotion ? "show" : "hidden"}
       animate="show"
-      className={cn("fixed inset-x-0 top-0", menuOpen ? "z-[110]" : "z-50")}
+      className={cn("fixed inset-x-0 top-0 max-w-full", menuOpen ? "z-[110]" : "z-50")}
     >
       <div className="relative">
         <motion.div
@@ -54,7 +54,7 @@ export default function Navbar() {
           transition={{ duration: 0.3, ease: EASE }}
         />
 
-        <nav className="relative mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8 md:h-[4.5rem]">
+        <nav className="relative mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-page md:h-[4.5rem]">
           <Link
             href={withLocale("/", lang)}
             className="relative z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss"
@@ -66,7 +66,7 @@ export default function Navbar() {
               height={32}
               quality={IMAGE_QUALITY.emblem}
               sizes={IMAGE_SIZES.nav}
-              className="h-8 w-auto"
+              className="h-8 w-auto max-w-[min(9.5rem,42vw)]"
             />
           </Link>
 

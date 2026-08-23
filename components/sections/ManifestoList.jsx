@@ -3,24 +3,25 @@
 import { motion } from "framer-motion";
 import {
   editorialFadeUp,
-  editorialStagger,
   editorialViewport,
+  manifestoStagger,
   staticFade,
 } from "@/lib/motion";
 import { useLang } from "@/lib/i18n";
 import { useMotionActive } from "@/lib/useMotionActive";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import TextVeil from "@/components/ui/TextVeil";
 
 export default function ManifestoList() {
   const { t } = useLang();
   const { disableMotion, motionKey } = useMotionActive();
   const { eyebrow, title, items } = t.hub.manifestoList;
   const variants = disableMotion ? staticFade : editorialFadeUp;
-  const listVariants = disableMotion ? staticFade : editorialStagger;
+  const listVariants = disableMotion ? staticFade : manifestoStagger;
 
   return (
-    <section className="section-solid-alt">
-      <div className="section-solid-content">
+    <section className="section-breath">
+      <div className="section-breath-content py-28 md:py-40">
         <motion.header
           key={`manifesto-head-${motionKey}`}
           variants={variants}
@@ -29,10 +30,12 @@ export default function ManifestoList() {
           viewport={editorialViewport}
           className="text-left"
         >
-          <SectionEyebrow>{eyebrow}</SectionEyebrow>
-          <h3 className="title-display title-backdrop text-balance mt-4 font-display text-[clamp(2rem,5vw,3.25rem)] leading-tight text-cream">
-            {title}
-          </h3>
+          <TextVeil tone="abyss" size="title">
+            <SectionEyebrow>{eyebrow}</SectionEyebrow>
+            <h2 className="type-h2 type-stack-title title-display text-balance">
+              {title}
+            </h2>
+          </TextVeil>
         </motion.header>
 
         <motion.ol
@@ -47,23 +50,29 @@ export default function ManifestoList() {
             <motion.li
               key={item.number}
               variants={variants}
-              className="grid grid-cols-1 items-start gap-4 border-t border-gold/[0.12] py-[2.25rem] last:border-b md:grid-cols-[auto_1fr] md:gap-10 md:py-10 lg:gap-14"
+              className="border-t border-gold/[0.12] last:border-b"
             >
-              <span
-                aria-hidden="true"
-                className="font-display text-[clamp(3rem,6vw,5rem)] leading-none text-gold/35"
+              <TextVeil
+                tone="abyss"
+                size="row"
+                className="grid grid-cols-1 items-start gap-4 py-[2.25rem] md:grid-cols-[auto_1fr] md:gap-10 md:py-10 lg:gap-14"
               >
-                {item.number}
-              </span>
-              <div className="text-veil min-w-0">
-                <h4 className="font-display text-[clamp(1.6rem,3vw,2rem)] leading-tight text-cream">
-                  <span className="sr-only">{item.number} — </span>
-                  {item.title}
-                </h4>
-                <p className="mt-3 max-w-[70ch] font-body text-base leading-[1.65] text-cream/85 md:text-lg">
-                  {item.body}
-                </p>
-              </div>
+                <span
+                  aria-hidden="true"
+                  className="font-display text-[clamp(3rem,6vw,5rem)] leading-none text-gold/35"
+                >
+                  {item.number}
+                </span>
+                <div className="min-w-0">
+                  <h4 className="font-display text-[clamp(1.6rem,3vw,2rem)] leading-tight text-cream">
+                    <span className="sr-only">{item.number} — </span>
+                    {item.title}
+                  </h4>
+                  <p className="type-body type-measure type-justify type-stack-copy">
+                    {item.body}
+                  </p>
+                </div>
+              </TextVeil>
             </motion.li>
           ))}
         </motion.ol>

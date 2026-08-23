@@ -12,13 +12,13 @@ export default function Glance() {
   return (
     <section
       id="marche"
-      className="border-y border-green-line bg-green-deep px-5 py-20 md:px-8 md:py-28"
+      className="max-w-full overflow-x-clip border-y border-green-line bg-green-deep px-5 py-20 md:px-8 md:py-28"
     >
       <motion.div
         variants={reducedMotion ? {} : stagger}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-8% 0px" }}
+        viewport={{ once: true, margin: "-5% 0px" }}
         className="mx-auto max-w-[1180px] text-center"
       >
         <motion.div variants={reducedMotion ? staticFade : fadeUp}>
@@ -39,7 +39,7 @@ export default function Glance() {
           {t.glance.lead}
         </motion.p>
 
-        <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
+        <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))]">
           {t.glance.stats.map((stat, i) => (
             <motion.div
               key={stat.l}

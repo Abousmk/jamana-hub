@@ -33,7 +33,7 @@ export default function TallyEmbed({ title }) {
 
   return (
     <>
-      <div className="w-full min-h-[320px]">
+      <div className="w-full min-h-[320px] min-w-0 max-w-full overflow-x-auto">
         {mounted ? (
           <iframe
             key={lang}
@@ -45,7 +45,8 @@ export default function TallyEmbed({ title }) {
             marginHeight={0}
             marginWidth={0}
             title={title}
-            className="w-full border-0"
+            className="w-full max-w-full border-0"
+            style={{ touchAction: "pan-y" }}
           />
         ) : (
           <div className="min-h-[320px] w-full" aria-hidden="true" />

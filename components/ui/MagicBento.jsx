@@ -9,7 +9,7 @@ import "./MagicBento.css";
 
 const DEFAULT_CARD_COLOR = "#0D251D";
 
-function CardBackground({ image, imageAlt, variant }) {
+function CardBackground({ image, imageAlt, variant, imageClassName }) {
   if (!image) return null;
 
   return (
@@ -20,7 +20,7 @@ function CardBackground({ image, imageAlt, variant }) {
         fill
         quality={IMAGE_QUALITY.card}
         sizes={IMAGE_SIZES.bento}
-        className="object-cover"
+        className={`object-cover ${imageClassName ?? ""}`.trim()}
       />
       <div
         className={`magic-bento-card__overlay${
@@ -50,10 +50,11 @@ function CardContent({ label, title, description, ctaHint }) {
   );
 }
 
-function buildCardClassName({ textAutoHide, variant, interactive, spanFull }) {
+function buildCardClassName({ textAutoHide, variant, interactive, spanFull, cardId }) {
   return [
     "magic-bento-card",
     "bento-anchor",
+    cardId ? `magic-bento-card--${cardId}` : "",
     textAutoHide ? "magic-bento-card--text-autohide" : "",
     variant === "hero" ? "magic-bento-card--hero" : "",
     variant === "cta" ? "magic-bento-card--cta" : "",
@@ -73,6 +74,7 @@ function BentoCard({ card, textAutoHide, chromaEnabled }) {
     variant: card.variant,
     interactive: Boolean(card.onClick || card.href),
     spanFull: card.spanFull,
+    cardId: card.id,
   });
 
   const style = hasImage
@@ -88,6 +90,7 @@ function BentoCard({ card, textAutoHide, chromaEnabled }) {
         image={card.image}
         imageAlt={card.imageAlt}
         variant={card.variant}
+        imageClassName={card.imageClassName}
       />
       <CardContent
         label={card.label}

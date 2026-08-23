@@ -178,7 +178,7 @@ export default function CircleMenu({ className, onOpenChange }) {
   }, [open, close]);
 
   const itemClass = cn(
-    "flex min-w-[3.25rem] flex-col items-center justify-center gap-1 rounded-2xl border border-gold/25",
+    "flex min-w-0 max-w-[4.75rem] flex-col items-center justify-center gap-1 rounded-2xl border border-gold/25",
     "bg-green-deep px-2 py-2 text-cream shadow-[0_4px_24px_rgba(10,28,21,0.45)]",
     "transition-[transform,opacity,border-color,box-shadow] duration-300",
     "hover:border-gold/55 hover:bg-green-mid hover:shadow-[0_0_22px_rgba(200,169,81,0.35)]",
@@ -204,7 +204,7 @@ export default function CircleMenu({ className, onOpenChange }) {
 
               <div
                 key="menu-layer"
-                className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center"
+                className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center overflow-x-clip px-page"
                 role="dialog"
                 aria-modal="true"
                 aria-label="Navigation"

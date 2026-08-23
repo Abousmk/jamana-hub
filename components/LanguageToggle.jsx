@@ -14,7 +14,7 @@ export default function LanguageToggle() {
       <button
         type="button"
         onClick={() => setLang("fr")}
-        className={`px-1 transition-opacity duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss ${
+        className={`cursor-pointer px-1 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss ${
           lang === "fr" ? "text-gold" : "text-cream/45 hover:text-cream/70"
         }`}
         aria-pressed={lang === "fr"}
@@ -27,7 +27,7 @@ export default function LanguageToggle() {
       <button
         type="button"
         onClick={() => setLang("en")}
-        className={`px-1 transition-opacity duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss ${
+        className={`cursor-pointer px-1 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss ${
           lang === "en" ? "text-gold" : "text-cream/45 hover:text-cream/70"
         }`}
         aria-pressed={lang === "en"}

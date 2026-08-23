@@ -35,7 +35,7 @@ export default function ScrollPinSection({
     <section
       id={id}
       ref={ref}
-      className={`relative ${bgClassName} ${pinHeightClass} max-lg:px-5 max-lg:py-24 md:max-lg:px-8 md:max-lg:py-32 ${className}`}
+      className={`relative ${bgClassName} ${pinHeightClass} max-lg:overflow-x-clip max-lg:px-5 max-lg:py-24 md:max-lg:px-8 md:max-lg:py-32 ${className}`}
     >
       <div className="max-lg:contents lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:justify-center lg:overflow-hidden lg:px-8">
         {typeof children === "function" ? (

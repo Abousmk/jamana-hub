@@ -46,6 +46,12 @@ export const metadata = {
   twitter: homeMeta.twitter,
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default async function RootLayout({ children }) {
   const headerList = await headers();
   const locale =
@@ -53,16 +59,16 @@ export default async function RootLayout({ children }) {
   const jsonLd = organizationJsonLd();
 
   return (
-    <html lang={locale} suppressHydrationWarning className="h-full antialiased">
+    <html lang={locale} suppressHydrationWarning className="h-full max-w-full overflow-x-clip antialiased">
       <body
-        className={`${titleFont.variable} ${bodyFont.variable} min-h-full overflow-x-hidden font-body text-cream`}
+        className={`${titleFont.variable} ${bodyFont.variable} min-h-full max-w-full overflow-x-clip font-body text-cream`}
       >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <GlobalBackground />
-        <div className="relative z-10 min-h-full">
+        <div className="relative z-10 min-h-full w-full max-w-full overflow-x-clip">
           <Providers>{children}</Providers>
         </div>
       </body>

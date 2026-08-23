@@ -231,7 +231,7 @@ export default function IntroGate() {
       <MouseGlow active={showGlow} />
 
       <motion.div
-        className="relative z-10 flex max-w-lg flex-col items-center px-6 py-10 text-center"
+        className="relative z-10 flex w-full max-w-lg flex-col items-center px-page py-10 text-center"
         variants={stagger}
         initial="hidden"
         animate="show"
@@ -250,7 +250,7 @@ export default function IntroGate() {
 
         <motion.p
           variants={fadeUp}
-          className="mb-4 font-util text-[0.65rem] uppercase tracking-[0.28em] text-gold md:text-xs"
+          className="mb-4 max-w-full font-util text-[0.65rem] uppercase tracking-[0.18em] text-gold md:text-xs md:tracking-[0.28em]"
         >
           FOI · AMBITION · EXCELLENCE
         </motion.p>
@@ -302,7 +302,7 @@ export default function IntroGate() {
       <motion.button
         type="button"
         onClick={() => complete("fr")}
-        className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 font-util text-[0.7rem] uppercase tracking-[0.16em] text-cream/40 transition-opacity duration-300 hover:text-cream/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss"
+        className="absolute bottom-[max(1.5rem,env(safe-area-inset-bottom,0px))] left-1/2 z-20 max-w-[calc(100%-2rem)] -translate-x-1/2 font-util text-[0.7rem] uppercase tracking-[0.16em] text-cream/40 transition-opacity duration-300 hover:text-cream/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.9, duration: 0.6, ease: EASE }}

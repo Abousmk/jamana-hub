@@ -163,7 +163,7 @@ export default function Manifeste() {
         )}
       </ScrollPinSection>
 
-      <section className="bg-gradient-to-b from-green-deep to-green-abyss px-5 pb-24 md:px-8 md:pb-32">
+      <section className="max-w-full overflow-x-clip bg-gradient-to-b from-green-deep to-green-abyss px-5 pb-24 md:px-8 md:pb-32">
         <div className="mx-auto max-w-6xl">
           <ManifesteMission t={t} reducedMotion={reducedMotion} />
         </div>

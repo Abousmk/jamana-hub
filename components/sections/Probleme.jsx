@@ -37,7 +37,7 @@ export default function Probleme() {
     <section
       id="probleme"
       ref={sectionRef}
-      className="relative min-h-[260vh]"
+      className="relative min-h-[260vh] max-w-full overflow-x-clip"
     >
       <motion.div
         className="sticky top-0 flex min-h-screen items-center px-5 py-24 md:px-8"
@@ -47,7 +47,7 @@ export default function Probleme() {
           variants={reducedMotion ? {} : stagger}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-10% 0px" }}
+          viewport={{ once: true, margin: "-5% 0px" }}
           className="mx-auto w-full max-w-[1080px] text-center"
         >
           <motion.div variants={reducedMotion ? staticFade : fadeUp}>

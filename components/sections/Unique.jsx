@@ -27,7 +27,7 @@ export default function Unique() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section id="unique" className="bg-green-deep">
+    <section id="unique" className="max-w-full overflow-x-clip bg-green-deep">
       <motion.div
         variants={reducedMotion ? staticPhoto : photoReveal}
         initial="hidden"
@@ -41,8 +41,8 @@ export default function Unique() {
         variants={reducedMotion ? {} : stagger}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-8% 0px" }}
-        className="mx-auto max-w-[1080px] px-5 py-20 text-center md:px-8 md:py-28"
+        viewport={{ once: true, margin: "-5% 0px" }}
+        className="mx-auto w-full min-w-0 max-w-[1080px] px-5 py-20 text-center md:px-8 md:py-28"
       >
         <motion.div variants={reducedMotion ? staticFade : fadeUp}>
           <SectionEyebrow>{t.unique.eyebrow}</SectionEyebrow>
@@ -55,7 +55,7 @@ export default function Unique() {
           {t.unique.title}
         </motion.h2>
 
-        <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-10 text-left">
+        <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-10 text-left">
           {t.unique.points.map((point, i) => (
             <motion.div key={point.t} variants={reducedMotion ? staticFade : fadeUp}>
               <p className="font-display text-4xl text-gold/40 md:text-5xl">{NUMBERS[i]}</p>
