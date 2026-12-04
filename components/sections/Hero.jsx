@@ -15,7 +15,7 @@ import HeroScrollArrow from "@/components/ui/HeroScrollArrow";
 
 const GLSLHills = dynamic(() => import("@/components/ui/GLSLHills"), { ssr: false });
 
-const GOLD_WORD_INDEX = { fr: 2, en: 4 };
+const GOLD_WORD_INDEX = { fr: 4, en: 4 };
 const DESKTOP_MQ = "(min-width: 769px)";
 
 const staticFade = {

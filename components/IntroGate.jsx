@@ -11,7 +11,17 @@ import { useMotionActive } from "@/lib/useMotionActive";
 import { EASE, fadeUp, stagger } from "@/lib/motion";
 import { EMBLEM_SRC, IMAGE_QUALITY, IMAGE_SIZES } from "@/lib/imageConfig";
 
-const INTRO_IMAGES = Array.from({ length: 7 }, (_, i) => `/intro/intro${i + 1}.jpg`);
+// intro6.jpg shows two recognizable faces. The file stays in /public/intro.
+// The slideshow uses the empty mosque corridor instead.
+const INTRO_IMAGES = [
+  "/intro/intro1.jpg",
+  "/intro/intro2.jpg",
+  "/intro/intro3.jpg",
+  "/intro/intro4.jpg",
+  "/intro/intro5.jpg",
+  "/images/mosque-hallway.png",
+  "/intro/intro7.jpg",
+];
 const SLIDE_DURATION = 3.5;
 const CROSSFADE = 2.4;
 const CROSSFADE_REDUCED = 1.2;

@@ -12,7 +12,11 @@ import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import { useMotionActive } from "@/lib/useMotionActive";
 import { cn } from "@/lib/utils";
 
-const FOOTER_NAV = [...NAV_LINKS, { key: "postuler", href: "/postuler" }];
+const FOOTER_NAV = [
+  ...NAV_LINKS,
+  { key: "guide", href: "/guide" },
+  { key: "postuler", href: "/postuler" },
+];
 
 function footerLinkClass(motionActive) {
   return cn(
