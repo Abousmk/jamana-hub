@@ -48,7 +48,7 @@ export async function POST(request) {
       from: fromAddress,
       to: contactEmail,
       replyTo: email,
-      subject: `Jamana Media — ${type || "Collaboration"}`,
+      subject: `Jamana Hub — ${type || "Message"}`,
       text: [
         `Nom: ${name}`,
         `Email: ${email}`,

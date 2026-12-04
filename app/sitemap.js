@@ -2,7 +2,8 @@ import { SITE_URL } from "@/lib/seo";
 
 const routes = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
-  { path: "/media", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/media", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/guide", changeFrequency: "monthly", priority: 0.7 },
   { path: "/postuler", changeFrequency: "monthly", priority: 0.9 },
   { path: "/confidentialite", changeFrequency: "yearly", priority: 0.3 },
   { path: "/mentions-legales", changeFrequency: "yearly", priority: 0.3 },
