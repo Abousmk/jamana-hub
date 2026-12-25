@@ -8,10 +8,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   BookOpen,
   Home,
-  LayoutGrid,
   Menu,
   Play,
   Send,
+  Share2,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -20,48 +20,38 @@ import { withLocale } from "@/lib/locale";
 import { useMotionActive } from "@/lib/useMotionActive";
 import { ACTIVE_SOCIAL_LINKS } from "@/lib/social";
 
-const SPRING = { type: "spring", stiffness: 420, damping: 28, mass: 0.85 };
+const TILE_CLASS = cn(
+  "flex h-[5.5rem] w-full min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-gold/25",
+  "bg-green-deep px-2 py-2 text-cream shadow-[0_4px_24px_rgba(10,28,21,0.45)]",
+  "transition-[border-color,background-color,box-shadow] duration-300",
+  "hover:border-gold/55 hover:bg-green-mid hover:shadow-[0_0_22px_rgba(200,169,81,0.35)]",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+);
 
-const ITEM_FOOTPRINT = 58;
-const EDGE_PAD = 24;
-const MIN_RADIUS = 52;
-const MAX_RADIUS = 88;
-
-function polarOffset(index, total, radius) {
-  const startDeg = -90;
-  const step = 360 / total;
-  const rad = ((startDeg + step * index) * Math.PI) / 180;
-  return {
-    x: Math.round(Math.cos(rad) * radius),
-    y: Math.round(Math.sin(rad) * radius),
-  };
+function TikTokGlyph({ className }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden="true"
+      fill="currentColor"
+    >
+      <path d="M14.5 3c.4 2.6 1.9 4.4 4.5 4.7v2.5c-1.5 0-2.9-.5-4.1-1.3v6.6c0 3.4-2.7 6.2-6.2 6.2S2.5 18.9 2.5 15.5 5.2 9.3 8.7 9.3c.4 0 .8 0 1.2.1v2.7c-.4-.1-.8-.2-1.2-.2-2 0-3.6 1.6-3.6 3.6s1.6 3.6 3.6 3.6 3.6-1.6 3.6-3.6V3h2.2z" />
+    </svg>
+  );
 }
 
-function useMenuDimensions() {
-  const [dims, setDims] = useState({ containerSize: 248, radius: 72 });
-
-  useEffect(() => {
-    const update = () => {
-      const minDim = Math.min(window.innerWidth, window.innerHeight);
-      const maxRadius = Math.floor(
-        (minDim - EDGE_PAD * 2 - ITEM_FOOTPRINT) / 2,
-      );
-      const radius = Math.max(
-        MIN_RADIUS,
-        Math.min(MAX_RADIUS, maxRadius),
-      );
-      setDims({
-        radius,
-        containerSize: radius * 2 + ITEM_FOOTPRINT,
-      });
-    };
-
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  return dims;
+function YoutubeGlyph({ className }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden="true"
+      fill="currentColor"
+    >
+      <path d="M22.5 7.2a3 3 0 0 0-2.1-2.1C18.6 4.6 12 4.6 12 4.6s-6.6 0-8.4.5A3 3 0 0 0 1.5 7.2 31.5 31.5 0 0 0 1 12a31.5 31.5 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 23 12a31.5 31.5 0 0 0-.5-4.8zM10 15.2V8.8L15.5 12 10 15.2z" />
+    </svg>
+  );
 }
 
 function LanguageRow({ lang, setLang }) {
@@ -100,24 +90,30 @@ function LanguageRow({ lang, setLang }) {
   );
 }
 
+function SocialGlyph({ link }) {
+  if (link.iconSrc) {
+    return (
+      <Image
+        src={link.iconSrc}
+        alt=""
+        width={22}
+        height={22}
+        className="h-[1.375rem] w-[1.375rem] object-contain"
+        aria-hidden
+      />
+    );
+  }
+  if (link.icon === "youtube") {
+    return <YoutubeGlyph className="h-[1.2rem] w-[1.2rem] text-gold" />;
+  }
+  return <TikTokGlyph className="h-[1.2rem] w-[1.2rem] text-gold" />;
+}
+
 export default function CircleMenu({ className, onOpenChange }) {
   const { lang, setLang, t } = useLang();
-  // SSR-safe: false until mount so trigger attrs match server HTML
   const { mounted, reducedMotion } = useMotionActive();
   const [open, setOpen] = useState(false);
-  const { containerSize, radius } = useMenuDimensions();
-
-  const socialItems = useMemo(
-    () =>
-      ACTIVE_SOCIAL_LINKS.map((link) => ({
-        key: link.label.toLowerCase(),
-        label: link.label,
-        href: link.href,
-        iconSrc: link.iconSrc,
-        external: true,
-      })),
-    [],
-  );
+  const [socialOpen, setSocialOpen] = useState(false);
 
   const items = useMemo(
     () => [
@@ -126,42 +122,39 @@ export default function CircleMenu({ className, onOpenChange }) {
         label: t.nav.accueil,
         href: withLocale("/", lang),
         icon: Home,
-        external: false,
-      },
-      {
-        key: "hub",
-        label: t.nav.hub,
-        href: withLocale("/#hub", lang),
-        icon: LayoutGrid,
-        external: false,
       },
       {
         key: "media",
         label: t.nav.media,
         href: withLocale("/media", lang),
         icon: Play,
-        external: false,
       },
       {
-        key: "guide",
-        label: t.nav.guide,
-        href: withLocale("/guide", lang),
-        icon: BookOpen,
-        external: false,
+        key: "reseaux",
+        label: t.nav.reseaux,
+        icon: Share2,
+        action: "social",
       },
       {
         key: "postuler",
         label: t.nav.postuler,
         href: withLocale("/postuler", lang),
         icon: Send,
-        external: false,
       },
-      ...socialItems,
+      {
+        key: "guide",
+        label: t.nav.guide,
+        href: withLocale("/guide", lang),
+        icon: BookOpen,
+      },
     ],
-    [t.nav, socialItems, lang],
+    [t.nav, lang],
   );
 
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => {
+    setOpen(false);
+    setSocialOpen(false);
+  }, []);
 
   useEffect(() => {
     onOpenChange?.(open);
@@ -175,7 +168,7 @@ export default function CircleMenu({ className, onOpenChange }) {
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
     const onKey = (e) => {
       if (e.key === "Escape") close();
     };
@@ -183,13 +176,9 @@ export default function CircleMenu({ className, onOpenChange }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, close]);
 
-  const itemClass = cn(
-    "flex min-w-0 max-w-[4.75rem] flex-col items-center justify-center gap-1 rounded-2xl border border-gold/25",
-    "bg-green-deep px-2 py-2 text-cream shadow-[0_4px_24px_rgba(10,28,21,0.45)]",
-    "transition-[transform,opacity,border-color,box-shadow] duration-300",
-    "hover:border-gold/55 hover:bg-green-mid hover:shadow-[0_0_22px_rgba(200,169,81,0.35)]",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
-  );
+  const fade = reducedMotion
+    ? { duration: 0.12 }
+    : { duration: 0.22, ease: [0.22, 1, 0.36, 1] };
 
   const overlay = mounted
     ? createPortal(
@@ -215,108 +204,98 @@ export default function CircleMenu({ className, onOpenChange }) {
                 aria-modal="true"
                 aria-label="Navigation"
               >
-                <div
-                  className="pointer-events-auto relative"
-                  style={{ width: containerSize, height: containerSize }}
+                <motion.div
+                  className="pointer-events-auto w-[min(92vw,22.5rem)] rounded-3xl border border-gold/20 bg-green-abyss/95 p-4 shadow-[0_12px_48px_rgba(10,28,21,0.65)]"
+                  initial={{ opacity: 0, y: reducedMotion ? 0 : 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: reducedMotion ? 0 : 8 }}
+                  transition={fade}
                 >
-                  <motion.div
-                    className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 rounded-2xl border border-gold/20 bg-green-deep/90 px-4 py-2.5 shadow-[0_4px_32px_rgba(10,28,21,0.6)] backdrop-blur-sm"
-                    initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.85 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.85 }}
-                    transition={{
-                      duration: reducedMotion ? 0.15 : 0.3,
-                      delay: reducedMotion ? 0 : 0.05,
-                    }}
-                  >
+                  <div className="mb-3 flex justify-center">
                     <LanguageRow lang={lang} setLang={setLang} />
-                  </motion.div>
+                  </div>
 
-                  {items.map((item, index) => {
-                    const { x, y } = polarOffset(index, items.length, radius);
-                    const Icon = item.icon;
-
-                    const motionProps = reducedMotion
-                      ? {
-                          initial: { opacity: 0, x: 0, y: 0 },
-                          animate: { opacity: 1, x, y },
-                          exit: { opacity: 0, x: 0, y: 0 },
-                          transition: { duration: 0.2, delay: index * 0.04 },
-                        }
-                      : {
-                          initial: { opacity: 0, x: 0, y: 0, scale: 0.55 },
-                          animate: { opacity: 1, x, y, scale: 1 },
-                          exit: {
-                            opacity: 0,
-                            x: 0,
-                            y: 0,
-                            scale: 0.55,
-                            transition: { duration: 0.2 },
-                          },
-                          transition: {
-                            ...SPRING,
-                            delay: index * 0.05,
-                          },
-                        };
-
-                    const inner = (
-                      <>
-                        {item.iconSrc ? (
-                          <Image
-                            src={item.iconSrc}
-                            alt=""
-                            width={22}
-                            height={22}
-                            className="h-[1.375rem] w-[1.375rem] object-contain"
-                            aria-hidden
-                          />
-                        ) : (
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {items.map((item, index) => {
+                      const Icon = item.icon;
+                      const inner = (
+                        <>
                           <Icon
                             className="h-[1.125rem] w-[1.125rem] text-gold"
                             strokeWidth={2}
                             aria-hidden="true"
                           />
-                        )}
-                        <span className="max-w-[4.25rem] truncate text-center font-util text-[0.58rem] font-semibold uppercase tracking-[0.08em] text-cream/90">
-                          {item.label}
-                        </span>
-                      </>
-                    );
+                          <span className="max-w-full truncate text-center font-util text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-cream/90">
+                            {item.label}
+                          </span>
+                        </>
+                      );
 
-                    return (
+                      return (
+                        <motion.div
+                          key={item.key}
+                          initial={{ opacity: 0, y: reducedMotion ? 0 : 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            ...fade,
+                            delay: reducedMotion ? 0 : index * 0.03,
+                          }}
+                        >
+                          {item.action === "social" ? (
+                            <button
+                              type="button"
+                              className={cn(
+                                TILE_CLASS,
+                                socialOpen && "border-gold/55 bg-green-mid",
+                              )}
+                              aria-expanded={socialOpen}
+                              onClick={() => setSocialOpen((v) => !v)}
+                            >
+                              {inner}
+                            </button>
+                          ) : (
+                            <Link
+                              href={item.href}
+                              onClick={close}
+                              className={TILE_CLASS}
+                            >
+                              {inner}
+                            </Link>
+                          )}
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+
+                  <AnimatePresence initial={false}>
+                    {socialOpen ? (
                       <motion.div
-                        key={item.key}
-                        {...motionProps}
-                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                        key="social-row"
+                        className="mt-2.5 grid grid-cols-2 gap-2.5"
+                        initial={{ opacity: 0, y: reducedMotion ? 0 : 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: reducedMotion ? 0 : 4 }}
+                        transition={fade}
                       >
-                        {item.href ? (
-                          <Link
-                            href={item.href}
-                            target={item.external ? "_blank" : undefined}
-                            rel={
-                              item.external ? "noopener noreferrer" : undefined
-                            }
+                        {ACTIVE_SOCIAL_LINKS.map((link) => (
+                          <a
+                            key={link.label}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             onClick={close}
-                            className={itemClass}
+                            className={TILE_CLASS}
                           >
-                            {inner}
-                          </Link>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              item.onClick?.();
-                              close();
-                            }}
-                            className={itemClass}
-                          >
-                            {inner}
-                          </button>
-                        )}
+                            <SocialGlyph link={link} />
+                            <span className="max-w-full truncate text-center font-util text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-cream/90">
+                              {link.label}
+                            </span>
+                          </a>
+                        ))}
                       </motion.div>
-                    );
-                  })}
-                </div>
+                    ) : null}
+                  </AnimatePresence>
+                </motion.div>
               </div>
             </>
           ) : null}
@@ -334,9 +313,7 @@ export default function CircleMenu({ className, onOpenChange }) {
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           onClick={() => setOpen((v) => !v)}
           className="relative flex h-11 w-11 items-center justify-center rounded-full bg-gold text-green-abyss shadow-[0_0_20px_rgba(200,169,81,0.35)] transition-[transform,opacity] duration-300 hover:shadow-[0_0_28px_rgba(200,169,81,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss active:scale-95"
-          whileTap={
-            mounted && !reducedMotion ? { scale: 0.94 } : undefined
-          }
+          whileTap={mounted && !reducedMotion ? { scale: 0.94 } : undefined}
         >
           {open ? (
             <X className="h-5 w-5" strokeWidth={2.25} aria-hidden="true" />

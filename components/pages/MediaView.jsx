@@ -12,7 +12,6 @@ import Footer from "@/components/Footer";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import MediaContactForm from "@/components/sections/MediaContactForm";
 import NamesCatalog from "@/components/sections/NamesCatalog";
-import AtmosphereBackdrop from "@/components/ui/AtmosphereBackdrop";
 
 const staticFade = {
   hidden: { opacity: 1, y: 0 },
@@ -33,13 +32,6 @@ export default function MediaView() {
     <>
       <Navbar />
       <main className="section-breath relative min-h-screen max-w-full overflow-x-clip">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[42vh] max-h-[420px] overflow-hidden">
-          <AtmosphereBackdrop
-            src="/images/hagia-sophia-rays.webp"
-            position="50% 22%"
-            opacity={0.62}
-          />
-        </div>
         <motion.div
           variants={reducedMotion ? staticFade : fadeUp}
           initial="hidden"

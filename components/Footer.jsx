@@ -12,7 +12,7 @@ import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import { useMotionActive } from "@/lib/useMotionActive";
 import { cn } from "@/lib/utils";
 
-const FOOTER_NAV = [...NAV_LINKS, { key: "postuler", href: "/postuler" }];
+const FOOTER_NAV = NAV_LINKS;
 
 function footerLinkClass(motionActive) {
   return cn(
@@ -105,9 +105,11 @@ export default function Footer() {
                     </a>
                   ))}
                 </nav>
-                <p className="type-small mt-3.5 leading-snug">
-                  {t.footer.comingSoon}
-                </p>
+                {t.footer.comingSoon ? (
+                  <p className="type-small mt-3.5 leading-snug">
+                    {t.footer.comingSoon}
+                  </p>
+                ) : null}
               </div>
             </div>
 

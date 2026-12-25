@@ -9,7 +9,6 @@ import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import GoldButton from "@/components/ui/GoldButton";
 import Reveal from "@/components/ui/Reveal";
 import TextVeil from "@/components/ui/TextVeil";
-import AtmosphereBackdrop from "@/components/ui/AtmosphereBackdrop";
 import Conviction from "@/components/sections/Conviction";
 
 const SECTION_TITLE_CLASS = "type-h2 type-stack-title title-display text-balance";
@@ -34,12 +33,6 @@ export function Invitation() {
 
   return (
     <section className="section-breath-alt section-rule relative">
-      <AtmosphereBackdrop
-        src="/images/mosque-hallway.webp"
-        position="50% 45%"
-        opacity={0.9}
-        veil="soft"
-      />
       <div className="section-breath-content relative z-10 py-16 md:py-24">
         <Reveal>
           <TextVeil tone="deep" size="title">
@@ -92,7 +85,7 @@ export function Invitation() {
 /**
  * Home body helper kept for imports that still expect BentoHub.
  * Preferred home order is composed in HomeView:
- * Conviction → (atmosphere band) → 99 Noms → Invitation.
+ * Conviction → 99 Noms → Invitation.
  */
 export default function BentoHub() {
   return (

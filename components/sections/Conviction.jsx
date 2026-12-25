@@ -13,7 +13,6 @@ import { useMotionActive } from "@/lib/useMotionActive";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import TextVeil from "@/components/ui/TextVeil";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import AtmosphereBackdrop from "@/components/ui/AtmosphereBackdrop";
 
 const COMPACT_NUMBERS = new Set(["421 000+", "421,000+", "30 ans", "30 years", "2×"]);
 
@@ -31,12 +30,6 @@ export default function Conviction() {
 
   return (
     <section className="section-breath section-rule relative">
-      <AtmosphereBackdrop
-        src="/images/hagia-sophia-rays.webp"
-        position="50% 22%"
-        opacity={0.92}
-        veil="soft"
-      />
       <div className="section-breath-content relative z-10 py-16 md:py-24">
         <motion.header
           key={`manifesto-head-${motionKey}`}
