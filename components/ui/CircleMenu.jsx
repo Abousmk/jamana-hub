@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  BookOpen,
   Home,
   Menu,
   Play,
@@ -141,12 +140,6 @@ export default function CircleMenu({ className, onOpenChange }) {
         label: t.nav.postuler,
         href: withLocale("/postuler", lang),
         icon: Send,
-      },
-      {
-        key: "guide",
-        label: t.nav.guide,
-        href: withLocale("/guide", lang),
-        icon: BookOpen,
       },
     ],
     [t.nav, lang],

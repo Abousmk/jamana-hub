@@ -89,12 +89,6 @@ export default function Noms99() {
               className="mt-8 flex flex-wrap items-center gap-3 md:mt-10"
             >
               <Link
-                href={withLocale("/guide", lang)}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-gold/40 bg-transparent px-6 py-3 font-util text-[0.75rem] uppercase tracking-[0.14em] text-cream/90 transition-[background-color,color,border-color] duration-300 hover:border-gold hover:bg-gold hover:text-green-abyss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss"
-              >
-                {n.ctaGuide}
-              </Link>
-              <Link
                 href={withLocale("/media", lang)}
                 className="inline-flex min-h-11 items-center justify-center px-2 py-3 font-util text-[0.75rem] uppercase tracking-[0.14em] text-gold transition-opacity duration-300 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss"
               >

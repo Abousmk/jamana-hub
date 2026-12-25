@@ -6,6 +6,7 @@ import { useLang } from "@/lib/i18n";
 import { NAV_LINKS } from "@/lib/navLinks";
 import { withLocale } from "@/lib/locale";
 import { ACTIVE_SOCIAL_LINKS } from "@/lib/social";
+import { CONTACT_EMAIL } from "@/lib/legal";
 import { EMBLEM_SRC, IMAGE_QUALITY } from "@/lib/imageConfig";
 import LanguageToggle from "@/components/LanguageToggle";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
@@ -104,6 +105,9 @@ export default function Footer() {
                       {label}
                     </a>
                   ))}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+                    {CONTACT_EMAIL}
+                  </a>
                 </nav>
                 {t.footer.comingSoon ? (
                   <p className="type-small mt-3.5 leading-snug">

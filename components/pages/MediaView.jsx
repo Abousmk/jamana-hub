@@ -1,16 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { EDITORIAL_DURATION, EDITORIAL_EASE, fadeUp } from "@/lib/motion";
 import { useLang } from "@/lib/i18n";
-import { withLocale } from "@/lib/locale";
 import { getLiveSeries } from "@/lib/mediaSeries";
-import { INSTAGRAM_URL } from "@/lib/guide";
+import { INSTAGRAM_URL } from "@/lib/social";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
-import MediaContactForm from "@/components/sections/MediaContactForm";
 import NamesCatalog from "@/components/sections/NamesCatalog";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Parallax from "@/components/ui/Parallax";
@@ -21,7 +18,7 @@ const staticFade = {
 };
 
 export default function MediaView() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const reducedMotion = useReducedMotion();
   const m = t.mediaPage;
   const seriesCopy = m.series?.noms99 ?? {
@@ -70,12 +67,6 @@ export default function MediaView() {
             >
               {m.instagram}
             </a>
-            <Link
-              href={withLocale("/guide", lang)}
-              className="inline-flex items-center justify-center px-2 py-3 font-util text-[0.9375rem] font-semibold uppercase tracking-[0.14em] text-gold transition-opacity duration-300 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-abyss"
-            >
-              {t.noms99.ctaGuide} →
-            </Link>
           </div>
 
           {liveSeries.map((series) => (
@@ -117,8 +108,6 @@ export default function MediaView() {
             data-media-series-slot="upcoming"
             aria-hidden="true"
           />
-
-          <MediaContactForm />
         </motion.div>
       </main>
       <Footer />

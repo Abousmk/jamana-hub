@@ -56,11 +56,6 @@ export default function LegalDocument({ doc }) {
           <p className="type-small type-stack-copy uppercase tracking-[0.25em]">
             {doc.lastUpdated}
           </p>
-          {doc.disclaimer ? (
-            <p className="type-body type-measure type-stack-copy mt-4 text-cream/70">
-              {doc.disclaimer}
-            </p>
-          ) : null}
 
           <div className="mt-10 border-t border-gold/[0.12] pt-10">
             {doc.sections.map((section) => (

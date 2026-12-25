@@ -15,7 +15,7 @@ import {
   searchNames,
 } from "@/lib/names";
 import { getLiveNameState } from "@/lib/namesCalendar";
-import { INSTAGRAM_URL } from "@/lib/guide";
+import { INSTAGRAM_URL } from "@/lib/social";
 import { editorialFadeUp, editorialViewport, staticFade } from "@/lib/motion";
 import { useMotionActive } from "@/lib/useMotionActive";
 import NamesChromaGrid from "@/components/ui/names-chroma/NamesChromaGrid";
