@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Script from "next/script";
 import { useLang } from "@/lib/i18n";
 import { getTallyEmbedSrc } from "@/lib/tally";
@@ -16,13 +16,14 @@ function loadTallyEmbeds() {
   });
 }
 
+function subscribeMounted(onStoreChange) {
+  queueMicrotask(onStoreChange);
+  return () => {};
+}
+
 export default function TallyEmbed({ title }) {
   const { lang } = useLang();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(subscribeMounted, () => true, () => false);
 
   useEffect(() => {
     if (!mounted) return;

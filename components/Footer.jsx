@@ -32,22 +32,6 @@ function legalLinkClass() {
   );
 }
 
-function CoordLine({ label, value, align = "start" }) {
-  return (
-    <p
-      className={cn(
-        "type-small min-w-0 max-w-full break-words text-center uppercase tracking-[0.25em]",
-        align === "start" && "sm:text-left",
-        align === "end" && "sm:text-right",
-      )}
-    >
-      <span className="text-gold/70">{label}</span>
-      <span aria-hidden="true"> — </span>
-      <span>{value}</span>
-    </p>
-  );
-}
-
 export default function Footer() {
   const { t, lang } = useLang();
   const { motionActive } = useMotionActive();
@@ -80,9 +64,6 @@ export default function Footer() {
 
             <p className="mt-4 font-display text-[1.1rem] italic leading-snug text-gold-light">
               {t.footer.tagline}
-            </p>
-            <p className="type-body mt-4 max-w-[45ch]">
-              {t.footer.blurb}
             </p>
           </div>
 
@@ -132,24 +113,8 @@ export default function Footer() {
 
             <div className="mt-10 flex flex-col items-center md:mt-12">
               <SectionEyebrow>{t.footer.location}</SectionEyebrow>
-              <p className="type-body mt-4 max-w-[45ch] text-center">
-                {t.footer.privateNote}
-              </p>
             </div>
           </div>
-        </div>
-
-        <div className="mt-12 flex min-w-0 max-w-full flex-col items-center gap-3 sm:mt-14 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-          <CoordLine
-            label={t.footer.coordMontrealLabel}
-            value={t.footer.coordMontreal}
-            align="start"
-          />
-          <CoordLine
-            label={t.footer.coordMeccaLabel}
-            value={t.footer.coordMecca}
-            align="end"
-          />
         </div>
       </div>
 

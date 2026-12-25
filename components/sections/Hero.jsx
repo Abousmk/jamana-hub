@@ -15,8 +15,23 @@ import HeroScrollArrow from "@/components/ui/HeroScrollArrow";
 
 const GLSLHills = dynamic(() => import("@/components/ui/GLSLHills"), { ssr: false });
 
-const GOLD_WORD_INDEX = { fr: 2, en: 4 };
+const GOLD_WORDS = { fr: "foi", en: "faith" };
 const DESKTOP_MQ = "(min-width: 769px)";
+
+function isGoldWord(word, lang) {
+  const target = GOLD_WORDS[lang];
+  if (!target) return false;
+  return word.replace(/[.,!?;:…]/g, "").toLowerCase() === target.toLowerCase();
+}
+
+function canDeferHeavyFx() {
+  if (typeof window === "undefined") return false;
+  if (!window.matchMedia(DESKTOP_MQ).matches) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  if (navigator.connection?.saveData) return false;
+  if ((navigator.hardwareConcurrency || 0) < 4) return false;
+  return true;
+}
 
 const staticFade = {
   hidden: { opacity: 1, y: 0 },
@@ -42,13 +57,12 @@ function DelayedFade({ delay, children, disableMotion, motionKey, className }) {
 
 function HeroTitle({ text, className, delay, disableMotion, motionKey, lang }) {
   const words = text.trim().split(/ +/).filter(Boolean);
-  const goldIndex = GOLD_WORD_INDEX[lang] ?? 2;
 
   if (disableMotion) {
     return (
       <h1 className={className}>
         {words.map((word, i) => (
-          <span key={`${word}-${i}`} className={i === goldIndex ? "text-gold" : "text-cream"}>
+          <span key={`${word}-${i}`} className={isGoldWord(word, lang) ? "text-gold" : "text-cream"}>
             {word}
             {i < words.length - 1 ? " " : ""}
           </span>
@@ -67,7 +81,7 @@ function HeroTitle({ text, className, delay, disableMotion, motionKey, lang }) {
       className={className}
     >
       {words.map((word, i) => (
-        <span key={`${word}-${i}`} className={i === goldIndex ? "text-gold" : "text-cream"}>
+        <span key={`${word}-${i}`} className={isGoldWord(word, lang) ? "text-gold" : "text-cream"}>
           {word}
           {i < words.length - 1 ? " " : ""}
         </span>
@@ -97,6 +111,8 @@ export default function Hero() {
   const { t, lang } = useLang();
   const { disableMotion, motionKey, mounted, motionActive } = useMotionActive();
   const [isDesktop, setIsDesktop] = useState(false);
+  const [webglFailed, setWebglFailed] = useState(false);
+  const [allowGlsl, setAllowGlsl] = useState(false);
 
   useEffect(() => {
     if (!mounted) return undefined;
@@ -108,7 +124,37 @@ export default function Hero() {
     return () => mq.removeEventListener("change", update);
   }, [mounted]);
 
-  const showGlsl = mounted && isDesktop;
+  useEffect(() => {
+    if (!mounted || !isDesktop || webglFailed || !canDeferHeavyFx()) {
+      const t = window.setTimeout(() => setAllowGlsl(false), 0);
+      return () => window.clearTimeout(t);
+    }
+
+    let cancelled = false;
+    let idleId = null;
+    let timeoutId = null;
+
+    const enable = () => {
+      if (!cancelled) setAllowGlsl(true);
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(enable, { timeout: 2000 });
+    } else {
+      timeoutId = window.setTimeout(enable, 1200);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId != null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId != null) window.clearTimeout(timeoutId);
+    };
+  }, [mounted, isDesktop, webglFailed]);
+
+  const showGlsl = mounted && isDesktop && !webglFailed && allowGlsl;
+  const fallbackAsDesktop = isDesktop && !webglFailed;
 
   return (
     <section
@@ -116,11 +162,12 @@ export default function Hero() {
       className="relative flex min-h-[100dvh] w-full max-w-full flex-col overflow-x-clip overflow-y-hidden bg-transparent"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <HeroBackgroundFallback animate={motionActive} isDesktop={isDesktop} />
+        <HeroBackgroundFallback animate={motionActive} isDesktop={fallbackAsDesktop} />
         {showGlsl ? (
           <GLSLHills
             animate={motionActive}
             className="absolute inset-0 z-[2] h-full w-full"
+            onUnavailable={() => setWebglFailed(true)}
           />
         ) : null}
       </div>

@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  BookOpen,
   Home,
   LayoutGrid,
   Menu,
@@ -18,7 +19,6 @@ import { useLang } from "@/lib/i18n";
 import { withLocale } from "@/lib/locale";
 import { useMotionActive } from "@/lib/useMotionActive";
 import { ACTIVE_SOCIAL_LINKS } from "@/lib/social";
-import { useTally } from "@/components/TallyModal";
 
 const SPRING = { type: "spring", stiffness: 420, damping: 28, mass: 0.85 };
 
@@ -102,7 +102,6 @@ function LanguageRow({ lang, setLang }) {
 
 export default function CircleMenu({ className, onOpenChange }) {
   const { lang, setLang, t } = useLang();
-  const { open: openTally } = useTally();
   // SSR-safe: false until mount so trigger attrs match server HTML
   const { mounted, reducedMotion } = useMotionActive();
   const [open, setOpen] = useState(false);
@@ -144,15 +143,22 @@ export default function CircleMenu({ className, onOpenChange }) {
         external: false,
       },
       {
+        key: "guide",
+        label: t.nav.guide,
+        href: withLocale("/guide", lang),
+        icon: BookOpen,
+        external: false,
+      },
+      {
         key: "postuler",
         label: t.nav.postuler,
+        href: withLocale("/postuler", lang),
         icon: Send,
         external: false,
-        onClick: () => openTally(),
       },
       ...socialItems,
     ],
-    [t.nav, socialItems, openTally, lang],
+    [t.nav, socialItems, lang],
   );
 
   const close = useCallback(() => setOpen(false), []);

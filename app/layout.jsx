@@ -61,6 +61,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={locale} suppressHydrationWarning className="h-full max-w-full overflow-x-clip antialiased">
       <body
+        suppressHydrationWarning
         className={`${titleFont.variable} ${bodyFont.variable} min-h-full max-w-full overflow-x-clip font-body text-cream`}
       >
         <script

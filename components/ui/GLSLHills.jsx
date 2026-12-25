@@ -6,12 +6,29 @@ import { useMotionActive } from "@/lib/useMotionActive";
 
 const DESKTOP_MQ = "(min-width: 769px)";
 
+function canCreateWebGLContext(canvas) {
+  try {
+    const gl =
+      canvas.getContext("webgl2", { alpha: true }) ||
+      canvas.getContext("webgl", { alpha: true }) ||
+      canvas.getContext("experimental-webgl", { alpha: true });
+    if (!gl) return false;
+    // Release the probe context so THREE can own the canvas.
+    const lose = gl.getExtension?.("WEBGL_lose_context");
+    lose?.loseContext?.();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export default function GLSLHills({
   className = "absolute inset-0 h-full w-full",
   cameraZ = 125,
   planeSize = 256,
   speed = 0.5,
   animate = true,
+  onUnavailable,
 }) {
   const containerRef = useRef(null);
   const speedRef = useRef(speed);
@@ -34,13 +51,23 @@ export default function GLSLHills({
     canvas.setAttribute("aria-hidden", "true");
     container.appendChild(canvas);
 
+    if (!canCreateWebGLContext(canvas)) {
+      canvas.remove();
+      onUnavailable?.();
+      return undefined;
+    }
+
     let active = true;
     let frameId = null;
     let lastFrameTime = performance.now();
+    let inView = true;
+    let tabVisible = !document.hidden;
 
     const onVisibilityChange = () => {
-      if (!document.hidden) {
+      tabVisible = !document.hidden;
+      if (tabVisible) {
         lastFrameTime = performance.now();
+        wakeLoop();
       }
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
@@ -193,12 +220,21 @@ export default function GLSLHills({
       }
     }
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: false,
-      alpha: true,
-      powerPreference: "high-performance",
-    });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: false,
+        alpha: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      canvas.remove();
+      onUnavailable?.();
+      return undefined;
+    }
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 1, 10000);
     const plane = new Plane();
@@ -232,8 +268,19 @@ export default function GLSLHills({
       renderer.render(scene, camera);
     };
 
+    const wakeLoop = () => {
+      if (!active || frameId !== null) return;
+      if (!inView || !tabVisible) return;
+      lastFrameTime = performance.now();
+      frameId = requestAnimationFrame(renderLoop);
+    };
+
     const renderLoop = (now) => {
       if (!active) return;
+      if (!inView || !tabVisible) {
+        frameId = null;
+        return;
+      }
       render(now);
       frameId = requestAnimationFrame(renderLoop);
     };
@@ -259,8 +306,22 @@ export default function GLSLHills({
     const hero = container.closest("#hero");
     if (hero) resizeObserver.observe(hero);
 
+    const ioTarget = hero || container;
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        inView = Boolean(entry?.isIntersecting);
+        if (inView) wakeLoop();
+        else if (frameId !== null) {
+          cancelAnimationFrame(frameId);
+          frameId = null;
+        }
+      },
+      { threshold: 0.05 },
+    );
+    intersectionObserver.observe(ioTarget);
+
     resize();
-    frameId = requestAnimationFrame(renderLoop);
+    wakeLoop();
 
     return () => {
       active = false;
@@ -270,13 +331,14 @@ export default function GLSLHills({
       desktopMq.removeEventListener("change", onDesktopChange);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       resizeObserver.disconnect();
+      intersectionObserver.disconnect();
       scene.remove(plane.mesh);
       plane.mesh.geometry.dispose();
       plane.mesh.material.dispose();
       renderer.dispose();
       canvas.remove();
     };
-  }, [mounted, cameraZ, planeSize]);
+  }, [mounted, cameraZ, planeSize, onUnavailable]);
 
   return (
     <div ref={containerRef} className={className} aria-hidden="true" />

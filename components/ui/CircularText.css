@@ -1,0 +1,45 @@
+.circular-text {
+  position: relative;
+  margin: 0;
+  border-radius: 50%;
+  color: #c8a951;
+  flex-shrink: 0;
+}
+
+.circular-text__ring {
+  position: absolute;
+  inset: 0;
+}
+
+.circular-text__letter {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+  white-space: pre;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.circular-text__glyph {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.circular-text__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.circular-text__center img {
+  width: 42%;
+  height: auto;
+  opacity: 0.92;
+}

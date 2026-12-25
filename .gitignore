@@ -43,3 +43,7 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# Compressed originals kept off public/
+_originals-hors-site/
+

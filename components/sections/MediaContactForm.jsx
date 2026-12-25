@@ -31,6 +31,7 @@ export default function MediaContactForm() {
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [open, setOpen] = useState(false);
 
   const update = (field) => (e) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
@@ -106,6 +107,17 @@ export default function MediaContactForm() {
         {c.intro}
       </p>
 
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-gold/40 px-6 py-3 font-util text-[0.75rem] uppercase tracking-[0.14em] text-cream/90 transition-[background-color,color,border-color] duration-300 hover:border-gold hover:bg-gold hover:text-green-abyss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-deep"
+        >
+          {c.collaborate}
+        </button>
+      ) : null}
+
+      {open ? (
       <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
@@ -225,6 +237,7 @@ export default function MediaContactForm() {
           {status === "loading" ? c.sending : c.submit}
         </button>
       </form>
+      ) : null}
     </motion.div>
   );
 }
