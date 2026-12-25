@@ -13,7 +13,7 @@ export default function PostulerView() {
 
   return (
     <div className="join">
-      <div className="scene join-door">
+      <div className="scene scene-first join-door">
         <Photo
           src={PHOTOS.facade}
           position="55% 82%"

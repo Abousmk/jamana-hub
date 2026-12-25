@@ -7,7 +7,7 @@ import { PHOTOS } from "@/lib/media";
 
 /** An empty street, light at the top of the stairs, hands building. */
 const SCENES = [
-  { src: PHOTOS.street, position: "50% 34%" },
+  { src: PHOTOS.street, position: "50% 34%", side: "both" },
   { src: PHOTOS.stairs, position: "62% 50%" },
   { src: PHOTOS.hands, position: "42% 30%", side: "end" },
 ];

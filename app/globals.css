@@ -323,7 +323,7 @@ main:focus {
 .scene-first > .film::after,
 .scene-first > .photo::after {
   background:
-    linear-gradient(rgba(10, 28, 21, 0.6), transparent 9rem),
+    linear-gradient(rgba(10, 28, 21, 0.82), rgba(10, 28, 21, 0.55) 5rem, transparent 12rem),
     linear-gradient(to top, var(--fade), rgba(10, 28, 21, 0.5) 40%, transparent 72%);
 }
 
@@ -357,18 +357,11 @@ main:focus {
 }
 
 .scene-text {
-  max-width: 42rem;
+  /* Wide enough for "rassemblement" on one line at the largest title size. */
+  max-width: 46rem;
 }
 
 .scene-text > p {
-  max-width: 36rem;
-}
-
-.scene-top {
-  padding-bottom: 3rem;
-}
-
-.scene-text {
   max-width: 36rem;
 }
 
@@ -396,8 +389,33 @@ main:focus {
       linear-gradient(to left, rgba(10, 28, 21, 0.8), transparent 66%);
   }
 
+  .scene[data-side="both"] > .photo::after {
+    background: linear-gradient(to top, rgba(10, 28, 21, 0.92), rgba(10, 28, 21, 0.72) 36%, transparent 74%);
+  }
+
   .scene[data-side="end"] .scene-text {
     margin-left: auto;
+  }
+}
+
+/* The river at dusk. The sky is bright, so on phones the text sits below it. */
+@media (max-width: 1023px) {
+  .dusk {
+    padding-top: 84vw;
+  }
+
+  .dusk > .photo {
+    bottom: auto;
+    height: 118vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .scene.dusk > .photo::after {
+    background:
+      linear-gradient(rgba(10, 28, 21, 0.82), rgba(10, 28, 21, 0.4) 5rem, transparent 12rem),
+      linear-gradient(to top, var(--fade), rgba(10, 28, 21, 0.4) 45%, transparent 75%),
+      linear-gradient(to left, rgba(10, 28, 21, 0.85), rgba(10, 28, 21, 0.6) 26%, transparent 52%);
   }
 }
 
@@ -416,6 +434,10 @@ main:focus {
 @media (min-width: 1024px) {
   .threshold {
     align-items: center;
+  }
+
+  .threshold .scene-text {
+    max-width: min(46rem, 42vw);
   }
 }
 

@@ -13,7 +13,7 @@ export default function MediaView() {
 
   return (
     <>
-      <section className="scene scene-first">
+      <section className="scene scene-first dusk">
         <Photo src={PHOTOS.river} position="60% 50%" eager />
         <div className="shell names-split relative">
           <div>
