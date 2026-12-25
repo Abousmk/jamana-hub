@@ -7,6 +7,14 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
+  },
+  // Temporary on purpose: the guide may come back once its PDF is ready.
+  async redirects() {
+    return [
+      { source: "/guide", destination: "/media", permanent: false },
+      { source: "/en/guide", destination: "/en/media", permanent: false },
+    ];
   },
   turbopack: {
     root: __dirname,

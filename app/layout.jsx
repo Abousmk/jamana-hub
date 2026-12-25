@@ -1,12 +1,10 @@
 import { headers } from "next/headers";
-import { Libre_Caslon_Display, Jost } from "next/font/google";
-import GlobalBackground from "@/components/GlobalBackground";
-import PointerSheen from "@/components/ui/PointerSheen";
+import { Aref_Ruqaa, Jost, Limelight } from "next/font/google";
 import Providers from "@/components/Providers";
 import { buildPageMetadata, OG_IMAGE, organizationJsonLd, SEO } from "@/lib/seo";
 import "./globals.css";
 
-const titleFont = Libre_Caslon_Display({
+const titleFont = Limelight({
   variable: "--font-title",
   subsets: ["latin"],
   weight: "400",
@@ -16,8 +14,16 @@ const titleFont = Libre_Caslon_Display({
 const bodyFont = Jost({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   display: "swap",
+});
+
+const arabicFont = Aref_Ruqaa({
+  variable: "--font-arabic",
+  subsets: ["arabic"],
+  weight: "400",
+  display: "swap",
+  preload: false,
 });
 
 const homeMeta = buildPageMetadata({
@@ -51,6 +57,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#0A1C15",
 };
 
 export default async function RootLayout({ children }) {
@@ -60,20 +67,17 @@ export default async function RootLayout({ children }) {
   const jsonLd = organizationJsonLd();
 
   return (
-    <html lang={locale} suppressHydrationWarning className="h-full max-w-full overflow-x-clip antialiased">
-      <body
-        suppressHydrationWarning
-        className={`${titleFont.variable} ${bodyFont.variable} min-h-full max-w-full overflow-x-clip font-body text-cream`}
-      >
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${titleFont.variable} ${bodyFont.variable} ${arabicFont.variable}`}
+    >
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <GlobalBackground />
-        <PointerSheen />
-        <div className="relative z-10 min-h-full w-full max-w-full overflow-x-clip">
-          <Providers>{children}</Providers>
-        </div>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

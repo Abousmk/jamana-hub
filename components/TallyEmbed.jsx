@@ -1,63 +1,63 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import Script from "next/script";
 import { useLang } from "@/lib/i18n";
-import { getTallyEmbedSrc } from "@/lib/tally";
+import { getTallyEmbedSrc, getTallyFormUrl } from "@/lib/tally";
 
-function loadTallyEmbeds() {
-  if (typeof window === "undefined") return;
-  if (window.Tally?.loadEmbeds) {
-    window.Tally.loadEmbeds();
-    return;
-  }
-  document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((iframe) => {
-    iframe.src = iframe.dataset.tallySrc;
-  });
-}
+const WIDGET_SRC = "https://tally.so/widgets/embed.js";
+const WIDGET_TIMEOUT_MS = 6000;
 
-function subscribeMounted(onStoreChange) {
-  queueMicrotask(onStoreChange);
-  return () => {};
-}
-
-export default function TallyEmbed({ title }) {
+export default function TallyEmbed({ title, fallbackLabel }) {
   const { lang } = useLang();
-  const mounted = useSyncExternalStore(subscribeMounted, () => true, () => false);
+  const frameRef = useRef(null);
+
+  // Tally's widget only auto-sizes frames that have no `src` yet, so the
+  // widget must be the one to set it. Setting it here leaves the frame at a
+  // fixed height with an inner scrollbar.
+  const loadWithWidget = useCallback(() => {
+    window.Tally?.loadEmbeds();
+  }, []);
+
+  const loadWithoutWidget = useCallback(() => {
+    const frame = frameRef.current;
+    if (!frame || frame.src || window.Tally) return;
+    frame.src = frame.dataset.tallySrc;
+  }, []);
 
   useEffect(() => {
-    if (!mounted) return;
-    loadTallyEmbeds();
-  }, [mounted, lang]);
-
-  const embedSrc = getTallyEmbedSrc(lang);
+    loadWithWidget();
+    const timer = window.setTimeout(loadWithoutWidget, WIDGET_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, [lang, loadWithWidget, loadWithoutWidget]);
 
   return (
-    <>
-      <div className="w-full min-h-[320px] min-w-0 max-w-full overflow-x-auto">
-        {mounted ? (
-          <iframe
-            key={lang}
-            data-tally-src={embedSrc}
-            loading="lazy"
-            width="100%"
-            height="200"
-            frameBorder="0"
-            marginHeight={0}
-            marginWidth={0}
-            title={title}
-            className="w-full max-w-full border-0"
-            style={{ touchAction: "pan-y" }}
-          />
-        ) : (
-          <div className="min-h-[320px] w-full" aria-hidden="true" />
-        )}
+    <div className="min-w-0">
+      <div className="border border-gold/40 bg-green-deep px-3 py-6 sm:px-10 sm:py-10">
+        <iframe
+          key={lang}
+          ref={frameRef}
+          data-tally-src={getTallyEmbedSrc(lang)}
+          title={title}
+          className="tally-frame"
+        />
       </div>
+      <p className="mt-6">
+        <a
+          href={getTallyFormUrl(lang)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link"
+        >
+          {fallbackLabel}
+        </a>
+      </p>
       <Script
-        src="https://tally.so/widgets/embed.js"
+        src={WIDGET_SRC}
         strategy="afterInteractive"
-        onLoad={loadTallyEmbeds}
+        onReady={loadWithWidget}
+        onError={loadWithoutWidget}
       />
-    </>
+    </div>
   );
 }

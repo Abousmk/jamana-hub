@@ -1,36 +1,37 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  EDITORIAL_DURATION,
-  EDITORIAL_EASE,
-  editorialFadeUp,
-  editorialViewport,
-  staticFade,
-} from "@/lib/motion";
-import { useMotionActive } from "@/lib/useMotionActive";
+import { useEffect, useRef } from "react";
 
-export default function Reveal({ children, className = "", delay = 0, ...props }) {
-  const { disableMotion, motionKey } = useMotionActive();
+/**
+ * Slow entrance for content below the fold. Content is visible by default and
+ * only hidden once we know it is off screen, so nothing flashes on load and
+ * everything stays readable without JavaScript or with reduced motion.
+ */
+export default function Reveal({ as: Tag = "div", index = 0, style, ...props }) {
+  const ref = useRef(null);
 
-  return (
-    <motion.div
-      key={motionKey}
-      variants={disableMotion ? staticFade : editorialFadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={editorialViewport}
-      transition={
-        disableMotion
-          ? { duration: 0, delay: 0 }
-          : delay
-            ? { duration: EDITORIAL_DURATION, ease: EDITORIAL_EASE, delay }
-            : undefined
-      }
-      className={className}
-      {...props}
-    >
-      {children}
-    </motion.div>
-  );
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (el.getBoundingClientRect().top < window.innerHeight) return undefined;
+
+    el.dataset.reveal = "wait";
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.reveal = "in";
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      delete el.dataset.reveal;
+    };
+  }, []);
+
+  return <Tag ref={ref} style={{ ...style, "--i": index }} {...props} />;
 }
