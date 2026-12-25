@@ -12,6 +12,8 @@ import Footer from "@/components/Footer";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import MediaContactForm from "@/components/sections/MediaContactForm";
 import NamesCatalog from "@/components/sections/NamesCatalog";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import Parallax from "@/components/ui/Parallax";
 
 const staticFade = {
   hidden: { opacity: 1, y: 0 },
@@ -45,11 +47,19 @@ export default function MediaView() {
         >
           <SectionEyebrow>{m.eyebrow}</SectionEyebrow>
 
-          <h1 className="type-h2 type-stack-title title-display text-balance">
-            {m.title}
-          </h1>
+          <Parallax distance={12}>
+            <h1 className="type-h2 type-stack-title title-display text-balance">
+              {m.title}
+            </h1>
+          </Parallax>
 
-          <p className="type-lede type-measure type-stack-copy">{m.intro}</p>
+          <ScrollReveal
+            className="type-lede type-measure type-stack-copy"
+            highlightColor="#C8A951"
+            mode="auto"
+          >
+            {m.intro}
+          </ScrollReveal>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
@@ -84,9 +94,13 @@ export default function MediaView() {
               >
                 {seriesCopy.label}
               </h2>
-              <p className="type-body type-measure mt-3 text-cream/75">
+              <ScrollReveal
+                className="type-body type-measure mt-3 text-cream/75"
+                highlightColor="#C8A951"
+                mode="auto"
+              >
                 {seriesCopy.blurb}
-              </p>
+              </ScrollReveal>
               <p className="type-small type-measure mt-3 text-cream/50">
                 {m.episodesNote}
               </p>

@@ -10,6 +10,8 @@ import GoldButton from "@/components/ui/GoldButton";
 import Reveal from "@/components/ui/Reveal";
 import TextVeil from "@/components/ui/TextVeil";
 import Conviction from "@/components/sections/Conviction";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import Parallax from "@/components/ui/Parallax";
 
 const SECTION_TITLE_CLASS = "type-h2 type-stack-title title-display text-balance";
 const SECTION_SUBTITLE_CLASS = "type-lede type-measure type-stack-copy text-pretty";
@@ -18,8 +20,21 @@ function HubSectionHeader({ eyebrow, title, subtitle, className = "" }) {
   return (
     <header className={`text-left ${className}`.trim()}>
       <SectionEyebrow>{eyebrow}</SectionEyebrow>
-      {title ? <h2 className={SECTION_TITLE_CLASS}>{title}</h2> : null}
-      {subtitle ? <h3 className={SECTION_SUBTITLE_CLASS}>{subtitle}</h3> : null}
+      {title ? (
+        <Parallax distance={12}>
+          <h2 className={SECTION_TITLE_CLASS}>{title}</h2>
+        </Parallax>
+      ) : null}
+      {subtitle ? (
+        <ScrollReveal
+          as="h3"
+          className={SECTION_SUBTITLE_CLASS}
+          highlightColor="#C8A951"
+          mode="auto"
+        >
+          {subtitle}
+        </ScrollReveal>
+      ) : null}
     </header>
   );
 }
@@ -65,7 +80,7 @@ export function Invitation() {
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                  <span className="min-w-0 break-words font-body text-[11px] font-medium uppercase leading-snug tracking-[0.25em] text-cream/85">
+                  <span className="interactive-gold min-w-0 break-words font-body text-[11px] font-medium uppercase leading-snug tracking-[0.25em] text-cream/85">
                     {label}
                   </span>
                 </motion.li>

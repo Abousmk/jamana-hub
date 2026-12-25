@@ -12,6 +12,8 @@ import Emblem from "@/components/ui/Emblem";
 import HeroBackgroundFallback from "@/components/ui/HeroBackgroundFallback";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import HeroScrollArrow from "@/components/ui/HeroScrollArrow";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import Parallax from "@/components/ui/Parallax";
 
 const GLSLHills = dynamic(() => import("@/components/ui/GLSLHills"), { ssr: false });
 
@@ -179,19 +181,28 @@ export default function Hero() {
           <SectionEyebrow className="mt-7">{t.hero.eyebrow}</SectionEyebrow>
         </DelayedFade>
 
-        <HeroTitle
-          text={t.hero.title}
-          lang={lang}
-          delay={0.06}
-          disableMotion={disableMotion}
-          motionKey={motionKey}
-          className="title-display text-balance mt-4 max-w-full font-display text-[clamp(2rem,7vw,4.5rem)] font-normal leading-[1.12] tracking-[-0.02em] drop-shadow-[0_2px_20px_rgba(10,28,21,0.75)]"
-        />
+        <Parallax distance={10} className="w-full">
+          <HeroTitle
+            text={t.hero.title}
+            lang={lang}
+            delay={0.06}
+            disableMotion={disableMotion}
+            motionKey={motionKey}
+            className="title-display text-balance mt-4 max-w-full font-display text-[clamp(2rem,7vw,4.5rem)] font-normal leading-[1.12] tracking-[-0.02em] drop-shadow-[0_2px_20px_rgba(10,28,21,0.75)]"
+          />
+        </Parallax>
 
         <DelayedFade delay={0.12} disableMotion={disableMotion} motionKey={motionKey}>
-          <p className="type-lede type-measure text-pretty mt-6 max-w-[70ch] text-center">
+          <ScrollReveal
+            className="type-lede type-measure text-pretty mt-6 max-w-[70ch] text-center"
+            highlightColor="#C8A951"
+            baseOpacity={0.38}
+            enableBlur
+            blurStrength={1.5}
+            mode="enter"
+          >
             {t.hero.subtitle}
-          </p>
+          </ScrollReveal>
         </DelayedFade>
 
         <DelayedFade delay={0.18} disableMotion={disableMotion} motionKey={motionKey}>

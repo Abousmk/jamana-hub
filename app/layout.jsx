@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { Libre_Caslon_Display, Jost } from "next/font/google";
 import GlobalBackground from "@/components/GlobalBackground";
+import PointerSheen from "@/components/ui/PointerSheen";
 import Providers from "@/components/Providers";
 import { buildPageMetadata, OG_IMAGE, organizationJsonLd, SEO } from "@/lib/seo";
 import "./globals.css";
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <GlobalBackground />
+        <PointerSheen />
         <div className="relative z-10 min-h-full w-full max-w-full overflow-x-clip">
           <Providers>{children}</Providers>
         </div>

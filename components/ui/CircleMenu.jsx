@@ -24,7 +24,8 @@ const TILE_CLASS = cn(
   "flex h-[5.5rem] w-full min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-gold/25",
   "bg-green-deep px-2 py-2 text-cream shadow-[0_4px_24px_rgba(10,28,21,0.45)]",
   "transition-[border-color,background-color,box-shadow] duration-300",
-  "hover:border-gold/55 hover:bg-green-mid hover:shadow-[0_0_22px_rgba(200,169,81,0.35)]",
+  "hover:border-gold/70 hover:bg-green-mid hover:shadow-[0_0_22px_rgba(200,169,81,0.35)]",
+  "hover:[&_span]:text-gold focus-visible:[&_span]:text-gold",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
 );
 

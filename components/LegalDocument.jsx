@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLang } from "@/lib/i18n";
 import { withLocale } from "@/lib/locale";
+import Parallax from "@/components/ui/Parallax";
 
 function LegalSection({ section }) {
   return (
@@ -47,9 +48,11 @@ export default function LegalDocument({ doc }) {
       <Navbar />
       <main className="section-solid relative min-h-screen max-w-full overflow-x-clip">
         <article className="section-breath-content pt-24 pb-16 md:pt-28 md:pb-20">
-          <h1 className="type-h2 title-display">
-            {doc.title}
-          </h1>
+          <Parallax distance={10}>
+            <h1 className="type-h2 title-display">
+              {doc.title}
+            </h1>
+          </Parallax>
           <p className="type-small type-stack-copy uppercase tracking-[0.25em]">
             {doc.lastUpdated}
           </p>

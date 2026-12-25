@@ -12,6 +12,8 @@ import Reveal from "@/components/ui/Reveal";
 import TextVeil from "@/components/ui/TextVeil";
 import CircularText from "@/components/ui/CircularText";
 import NamesCatalog from "@/components/sections/NamesCatalog";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import Parallax from "@/components/ui/Parallax";
 
 const DESKTOP_MQ = "(min-width: 768px)";
 
@@ -39,9 +41,11 @@ export default function Noms99() {
             <Reveal className="min-w-0 flex-1">
               <TextVeil tone="abyss" size="title">
                 <SectionEyebrow>{n.eyebrow}</SectionEyebrow>
-                <h2 className="type-h2 type-stack-title title-display text-balance">
-                  {n.title}
-                </h2>
+                <Parallax distance={12}>
+                  <h2 className="type-h2 type-stack-title title-display text-balance">
+                    {n.title}
+                  </h2>
+                </Parallax>
               </TextVeil>
             </Reveal>
 
@@ -63,9 +67,15 @@ export default function Noms99() {
             className="mt-8 max-w-[70ch] md:mt-10"
           >
             <TextVeil tone="abyss" size="block">
-              <motion.p variants={fade} className="type-lede type-measure text-pretty">
-                {n.body}
-              </motion.p>
+              <motion.div variants={fade}>
+                <ScrollReveal
+                  className="type-lede type-measure text-pretty"
+                  highlightColor="#C8A951"
+                  mode="auto"
+                >
+                  {n.body}
+                </ScrollReveal>
+              </motion.div>
               <motion.p
                 variants={fade}
                 className="type-small mt-4 uppercase tracking-[0.25em]"

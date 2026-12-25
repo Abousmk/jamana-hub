@@ -13,6 +13,7 @@ import { useMotionActive } from "@/lib/useMotionActive";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import TextVeil from "@/components/ui/TextVeil";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Parallax from "@/components/ui/Parallax";
 
 const COMPACT_NUMBERS = new Set(["421 000+", "421,000+", "30 ans", "30 years", "2×"]);
 
@@ -41,9 +42,11 @@ export default function Conviction() {
         >
           <TextVeil tone="abyss" size="title">
             <SectionEyebrow>{eyebrow}</SectionEyebrow>
-            <h2 className="type-h2 type-stack-title title-display text-balance">
-              {title}
-            </h2>
+            <Parallax distance={12}>
+              <h2 className="type-h2 type-stack-title title-display text-balance">
+                {title}
+              </h2>
+            </Parallax>
           </TextVeil>
         </motion.header>
 
@@ -77,22 +80,13 @@ export default function Conviction() {
                     <span className="sr-only">{item.number} - </span>
                     {item.title}
                   </h4>
-                  {item.number === "02" ? (
-                    <ScrollReveal
-                      className="type-body type-measure type-justify type-stack-copy"
-                      highlightColor="#C8A951"
-                      baseOpacity={0.15}
-                      enableBlur
-                      blurStrength={3}
-                      mode="auto"
-                    >
-                      {item.body}
-                    </ScrollReveal>
-                  ) : (
-                    <p className="type-body type-measure type-justify type-stack-copy">
-                      {item.body}
-                    </p>
-                  )}
+                  <ScrollReveal
+                    className="type-body type-measure type-justify type-stack-copy"
+                    highlightColor="#C8A951"
+                    mode="auto"
+                  >
+                    {item.body}
+                  </ScrollReveal>
                 </div>
               </TextVeil>
             </motion.li>

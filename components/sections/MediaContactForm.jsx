@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { editorialViewport, fadeUp, staticFade } from "@/lib/motion";
 import { useLang } from "@/lib/i18n";
 import { withLocale } from "@/lib/locale";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const inputClass =
   "w-full rounded-lg border border-green-line bg-green-abyss px-4 py-3 font-body text-sm text-cream placeholder:text-cream/35 transition-[border-color,opacity] duration-300 focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-green-deep";
@@ -103,9 +104,13 @@ export default function MediaContactForm() {
       <h2 className="font-display text-[clamp(1.35rem,2.5vw,1.75rem)] leading-tight text-cream">
         {c.title}
       </h2>
-      <p className="type-body type-measure type-stack-copy">
+      <ScrollReveal
+        className="type-body type-measure type-stack-copy"
+        highlightColor="#C8A951"
+        mode="auto"
+      >
         {c.intro}
-      </p>
+      </ScrollReveal>
 
       {!open ? (
         <button

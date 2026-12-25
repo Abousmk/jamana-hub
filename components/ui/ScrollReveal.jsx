@@ -17,9 +17,9 @@ const DESKTOP_MQ = "(min-width: 768px)";
 
 export default function ScrollReveal({
   children,
-  baseOpacity = 0.15,
+  baseOpacity = 0.22,
   enableBlur = true,
-  blurStrength = 3,
+  blurStrength = 2.25,
   highlightColor = "#C8A951",
   /** "auto" = scrub on desktop, enter on mobile */
   mode = "auto",

@@ -10,6 +10,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import TextVeil from "@/components/ui/TextVeil";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import Parallax from "@/components/ui/Parallax";
 
 const staticFade = {
   hidden: { opacity: 1, y: 0 },
@@ -39,15 +41,21 @@ export default function GuideView() {
         >
           <TextVeil tone="abyss" size="title">
             <SectionEyebrow>{g.eyebrow}</SectionEyebrow>
-            <h1 className="type-h2 type-stack-title title-display text-balance">
-              {g.title}
-            </h1>
+            <Parallax distance={12}>
+              <h1 className="type-h2 type-stack-title title-display text-balance">
+                {g.title}
+              </h1>
+            </Parallax>
           </TextVeil>
 
           <TextVeil tone="abyss" size="block" className="mt-6 max-w-[70ch]">
-            <p className="type-lede type-measure type-stack-copy text-pretty">
+            <ScrollReveal
+              className="type-lede type-measure type-stack-copy text-pretty"
+              highlightColor="#C8A951"
+              mode="auto"
+            >
               {g.intro}
-            </p>
+            </ScrollReveal>
           </TextVeil>
 
           <div className="mt-10 max-w-3xl md:mt-12">
@@ -63,9 +71,13 @@ export default function GuideView() {
                   <span className="shrink-0 font-util text-[0.7rem] uppercase tracking-[0.2em] text-gold">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="font-body text-base leading-relaxed text-cream/85 md:text-[1.05rem]">
+                  <ScrollReveal
+                    className="interactive-gold font-body text-base leading-relaxed text-cream/85 md:text-[1.05rem]"
+                    highlightColor="#C8A951"
+                    mode="enter"
+                  >
                     {step}
-                  </p>
+                  </ScrollReveal>
                 </li>
               ))}
             </ol>

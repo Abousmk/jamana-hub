@@ -19,6 +19,7 @@ import { INSTAGRAM_URL } from "@/lib/guide";
 import { editorialFadeUp, editorialViewport, staticFade } from "@/lib/motion";
 import { useMotionActive } from "@/lib/useMotionActive";
 import NamesChromaGrid from "@/components/ui/names-chroma/NamesChromaGrid";
+import Parallax from "@/components/ui/Parallax";
 
 const PAGE_SIZE_FULL = 12;
 const HOME_TEASER_COUNT = 3;
@@ -187,15 +188,17 @@ export default function NamesCatalog({ variant = "home" }) {
         <>
           <div className="mt-2 md:mt-4">
             {gridItems.length ? (
-              <NamesChromaGrid
-                key={`home-teaser-${rotateSeed}`}
-                items={gridItems}
-                columns={3}
-                minCardWidth={150}
-                grayscale={0.35}
-                glow={0.65}
-                living
-              />
+              <Parallax distance={10}>
+                <NamesChromaGrid
+                  key={`home-teaser-${rotateSeed}`}
+                  items={gridItems}
+                  columns={3}
+                  minCardWidth={150}
+                  grayscale={0.35}
+                  glow={0.65}
+                  living
+                />
+              </Parallax>
             ) : (
               <p className="type-body text-cream/60">{c.empty}</p>
             )}
@@ -282,7 +285,9 @@ export default function NamesCatalog({ variant = "home" }) {
 
           <div className="mt-6 md:mt-8">
             {gridItems.length ? (
-              <NamesChromaGrid items={gridItems} columns={4} minCardWidth={140} />
+              <Parallax distance={10}>
+                <NamesChromaGrid items={gridItems} columns={4} minCardWidth={140} />
+              </Parallax>
             ) : (
               <p className="type-body text-cream/60">{c.empty}</p>
             )}
