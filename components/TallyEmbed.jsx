@@ -32,8 +32,8 @@ export default function TallyEmbed({ title, fallbackLabel }) {
   }, [lang, loadWithWidget, loadWithoutWidget]);
 
   return (
-    <>
-      <div className="w-full min-w-0 border border-gold/40 bg-green-deep px-3 py-6 sm:px-10 sm:py-10">
+    <div className="min-w-0">
+      <div className="border border-gold/40 bg-green-deep px-3 py-6 sm:px-10 sm:py-10">
         <iframe
           key={lang}
           ref={frameRef}
@@ -42,7 +42,7 @@ export default function TallyEmbed({ title, fallbackLabel }) {
           className="tally-frame"
         />
       </div>
-      <p className="mt-6 text-center">
+      <p className="mt-6">
         <a
           href={getTallyFormUrl(lang)}
           target="_blank"
@@ -58,6 +58,6 @@ export default function TallyEmbed({ title, fallbackLabel }) {
         onReady={loadWithWidget}
         onError={loadWithoutWidget}
       />
-    </>
+    </div>
   );
 }
