@@ -23,12 +23,12 @@ export default function Navbar() {
 
   return (
     <header className="site-header" data-scrolled={scrolled}>
-      <div className="shell flex items-center justify-between gap-3">
+      <div className="shell flex items-center justify-between gap-2">
         <Link href={withLocale("/", lang)} className="shrink-0">
           <Logo priority className="arrive" />
         </Link>
         <nav aria-label={t.nav.label}>
-          <ul className="flex items-center gap-x-[clamp(0.6rem,3.6vw,1.25rem)] md:gap-10">
+          <ul className="flex items-center gap-x-[clamp(0.5rem,3.6vw-0.2rem,1.25rem)] text-[clamp(1rem,4.6vw,1.125rem)] md:gap-10">
             {NAV_LINKS.filter(({ href }) => href !== "/").map(({ key, href }) => (
               <li key={key}>
                 <Link
