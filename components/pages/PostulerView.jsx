@@ -21,8 +21,8 @@ export default function PostulerView() {
               {t.postuler.title}
             </h1>
           </Parallax>
-          <div className="mt-8 w-full min-w-0 max-w-2xl overflow-x-clip rounded-2xl border border-green-line bg-green-deep px-3 py-4 sm:px-5 sm:py-6">
-            <TallyEmbed title={t.postuler.title} />
+          <div className="mt-8 w-full min-w-0 max-w-2xl">
+            <TallyEmbed title={t.postuler.title} fallbackLabel={t.postuler.fallback} />
           </div>
           <Link
             href={withLocale("/", lang)}
