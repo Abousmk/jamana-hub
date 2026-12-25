@@ -10,7 +10,14 @@
   --rule: rgba(200, 169, 81, 0.45);
   --edge: clamp(1.25rem, 6vw, 7.5rem);
   --section: clamp(6rem, 13vw, 12rem);
+  --header: 4.75rem;
   --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header: 6.25rem;
+  }
 }
 
 html {
@@ -59,7 +66,7 @@ main:focus {
 }
 
 .page {
-  padding-top: clamp(3rem, 7vw, 6rem);
+  padding-top: calc(var(--header) + clamp(3rem, 7vw, 6rem));
   padding-bottom: var(--section);
 }
 
@@ -96,12 +103,12 @@ main:focus {
 .title-hero {
   /* "compromettre" is 7.9em wide and must fit between the page margins. */
   font-size: min(10.9vw, 15vh);
-  line-height: 1.04;
+  line-height: 1.02;
 }
 
 @media (min-width: 768px) {
   .title-hero {
-    font-size: clamp(3.5rem, min(8.4vw, 16vh), 9rem);
+    font-size: clamp(3.25rem, min(6.6vw, 13vh), 7.5rem);
   }
 }
 
@@ -227,6 +234,9 @@ main:focus {
   position: sticky;
   top: -0.75rem;
   z-index: 50;
+  height: var(--header);
+  /* Pages start under the bar, so the footage reaches the top of the window. */
+  margin-bottom: calc(-1 * var(--header));
   padding-block: 1.25rem 0.5rem;
   transition: background-color 0.4s ease;
 }
@@ -256,148 +266,156 @@ main:focus {
   }
 }
 
-/* ---------- First screen ---------- */
+/* ---------- Footage and photographs ---------- */
 
-.hero {
+/* One full-width shot with its text laid on it. */
+.scene {
+  --fade: rgba(10, 28, 21, 0.9);
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: flex-end;
-  min-height: calc(100svh - 5.25rem);
-  padding-block: 3rem clamp(3rem, 9vh, 6rem);
+  min-height: 100svh;
+  padding-block: calc(var(--header) + 2rem) clamp(2.75rem, 8vh, 5.5rem);
 }
 
-@media (min-width: 768px) {
-  .hero {
-    min-height: calc(100svh - 6.25rem);
-  }
-}
-
-.hero-sky {
+.film,
+.photo {
   position: absolute;
-  inset: -7rem 0 -12rem;
+  inset: 0;
+  z-index: -1;
   overflow: clip;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000 68%, transparent);
-  mask-image: linear-gradient(#000 68%, transparent);
+  background: var(--abyss);
 }
 
-.hero-star {
+.photo-plane {
   position: absolute;
-  aspect-ratio: 1;
-  width: 158vw;
-  right: -74vw;
-  top: calc(4.5rem - 24vw);
-  --line: 1.5;
+  inset: -8% 0;
 }
 
-@media (min-width: 768px) {
-  .hero-star {
-    width: min(84vw, 150vh);
-    right: -15vw;
-    top: calc(50% - 6rem);
-    translate: 0 -50%;
-    --line: 0.85;
-  }
-}
-
-/* ---------- Star ---------- */
-
-.star {
-  display: block;
+.film img,
+.film video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  object-fit: cover;
 }
 
-.star path {
-  fill: none;
-  stroke: var(--gold-pale);
-  /* In viewBox units (1000 wide). Not vector-effect: it breaks the draw-in. */
-  stroke-width: var(--line, 0.9);
+.film video {
+  opacity: 0;
+  transition: opacity 0.6s linear;
 }
 
-.star-ring {
-  transform-box: view-box;
-  transform-origin: center;
+.film video[data-started="true"] {
+  opacity: 1;
 }
 
-/* ---------- Manifesto staircase ---------- */
-
-.stairs {
-  --step: clamp(6.5rem, 10vw, 10rem);
-  position: relative;
-}
-
-.stairs-list {
-  margin-top: 3.5rem;
-  display: grid;
-  gap: 3rem;
-}
-
-.stair {
-  position: relative;
-  padding-top: 1.75rem;
-}
-
-.stair-tread,
-.stair-riser {
+/* Darkens only where text sits. */
+.scene > .film::after,
+.scene > .photo::after {
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  background: var(--gold);
+  inset: 0;
+  background: linear-gradient(to top, var(--fade), rgba(10, 28, 21, 0.55) 34%, transparent 68%);
 }
 
-.stair-tread {
-  width: 100%;
-  height: 1px;
-  transform-origin: left;
+.scene-first > .film::after,
+.scene-first > .photo::after {
+  background:
+    linear-gradient(rgba(10, 28, 21, 0.6), transparent 9rem),
+    linear-gradient(to top, var(--fade), rgba(10, 28, 21, 0.5) 40%, transparent 72%);
 }
 
-.stair-riser {
-  display: none;
-  width: 1px;
-  height: var(--step);
-  transform-origin: bottom;
+.film-toggle {
+  position: absolute;
+  right: max(0.5rem, env(safe-area-inset-right, 0px));
+  bottom: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--cream);
+  opacity: 0.75;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.film-toggle:hover,
+.film-toggle:focus-visible {
+  opacity: 1;
+}
+
+.scene-split {
+  display: grid;
+  gap: 2rem;
+}
+
+.scene-open {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.scene-text {
+  max-width: 42rem;
+}
+
+.scene-text > p {
+  max-width: 36rem;
+}
+
+.scene-top {
+  padding-bottom: 3rem;
+}
+
+.scene-text {
+  max-width: 36rem;
 }
 
 @media (min-width: 1024px) {
-  .stairs-title {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 30%;
+  .scene-split {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
   }
 
-  .stairs-list {
-    margin-top: 0;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    align-items: start;
+  .scene-open {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    align-items: end;
+    gap: 5rem;
   }
 
-  .stair {
-    padding: 2.25rem clamp(2rem, 3.5vw, 4rem) 0 0;
+  .scene:not(.scene-first) > .photo::after {
+    background:
+      linear-gradient(to top, rgba(10, 28, 21, 0.7), transparent 60%),
+      linear-gradient(to right, rgba(10, 28, 21, 0.72), transparent 62%);
   }
 
-  .stair:nth-child(1) {
-    margin-top: calc(var(--step) * 2 + 4rem);
+  .scene[data-side="end"] > .photo::after {
+    background:
+      linear-gradient(to top, rgba(10, 28, 21, 0.7), transparent 60%),
+      linear-gradient(to left, rgba(10, 28, 21, 0.8), transparent 66%);
   }
 
-  .stair:nth-child(2) {
-    margin-top: calc(var(--step) + 4rem);
+  .scene[data-side="end"] .scene-text {
+    margin-left: auto;
+  }
+}
+
+/* The open door: text beside it on wide screens, below it on phones. */
+@media (max-width: 1023px) {
+  .threshold {
+    padding-top: 88vw;
   }
 
-  .stair:nth-child(3) {
-    margin-top: 4rem;
-    padding-right: 0;
+  .threshold > .photo {
+    bottom: auto;
+    height: 118vw;
   }
+}
 
-  .stair:nth-child(n + 2) {
-    padding-left: clamp(1.75rem, 2.5vw, 3rem);
-  }
-
-  .stair:nth-child(n + 2) .stair-riser {
-    display: block;
+@media (min-width: 1024px) {
+  .threshold {
+    align-items: center;
   }
 }
 
@@ -406,6 +424,34 @@ main:focus {
 .ledger {
   background: var(--cream);
   color: var(--abyss);
+}
+
+.ledger-photo {
+  position: relative;
+  isolation: isolate;
+  min-height: 118vw;
+}
+
+.ledger-text {
+  padding: clamp(4rem, 9vw, 8rem) var(--edge);
+}
+
+@media (min-width: 1024px) {
+  .ledger {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: 100svh;
+  }
+
+  .ledger-photo {
+    min-height: 0;
+  }
+
+  .ledger-text {
+    align-self: center;
+    max-width: 62rem;
+    padding-left: clamp(3rem, 6vw, 7rem);
+  }
 }
 
 .ledger-row {
@@ -435,10 +481,48 @@ main:focus {
 
 /* ---------- Names ---------- */
 
+.night {
+  position: relative;
+  isolation: isolate;
+  padding-top: var(--section);
+  padding-bottom: max(24rem, 44vw);
+}
+
+.night-photo {
+  top: auto;
+  height: max(32rem, 62vw);
+  -webkit-mask-image: linear-gradient(transparent, #000 38%);
+  mask-image: linear-gradient(transparent, #000 38%);
+}
+
+.names-split {
+  display: grid;
+  gap: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .names-split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    align-items: end;
+    gap: 5rem;
+  }
+
+  .names-split > :last-child {
+    text-align: right;
+  }
+}
+
 .name-arabic {
   font-size: clamp(5rem, 13vw, 11rem);
   line-height: 1.45;
   margin-top: 0.12em;
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  .name-arabic {
+    text-align: right;
+  }
 }
 
 .names-index {
@@ -474,24 +558,39 @@ main:focus {
   color: rgba(245, 240, 227, 0.72);
 }
 
-/* ---------- Emblem and star ---------- */
-
-.seal {
-  --line: 1.8;
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(100%, 36rem);
-  aspect-ratio: 1;
-  margin-inline: auto;
-}
-
-.seal-star {
-  position: absolute;
-  inset: 0;
-}
-
 /* ---------- Join form ---------- */
+
+.join-door {
+  min-height: 62svh;
+}
+
+.join-form {
+  min-width: 0;
+  padding: clamp(2rem, 6vw, 4rem) var(--edge) var(--section);
+}
+
+@media (min-width: 1024px) {
+  .join {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    align-items: start;
+  }
+
+  .join-door {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+  }
+
+  .join-door > .shell {
+    padding-right: 2rem;
+  }
+
+  .join-form {
+    padding-top: calc(var(--header) + 2rem);
+    padding-left: clamp(2.5rem, 5vw, 5rem);
+  }
+}
 
 /*
   Reserved height is close to the real form, so the page does not jump when
@@ -515,16 +614,6 @@ main:focus {
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .turn-slow {
-    animation: turn 300s linear infinite;
-  }
-
-  .star-draw path {
-    stroke-dasharray: 1;
-    animation: draw 3.6s var(--ease-slow) both;
-    animation-delay: calc(var(--i, 0) * 0.22s);
-  }
-
   .rise-line {
     animation: rise 1.5s var(--ease-slow) both;
     animation-delay: calc(0.15s + var(--i, 0) * 0.14s);
@@ -544,29 +633,6 @@ main:focus {
   [data-reveal="wait"] {
     opacity: 0;
     transform: translateY(2rem);
-  }
-
-  .seal-emblem[data-reveal] {
-    transition-duration: 2.6s;
-  }
-
-  .seal-emblem[data-reveal="wait"] {
-    transform: scale(0.92);
-  }
-}
-
-@keyframes turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
   }
 }
 

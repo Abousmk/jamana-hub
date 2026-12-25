@@ -54,7 +54,7 @@ export default function NamesCatalog() {
   };
 
   return (
-    <section className="mt-20 md:mt-28" aria-labelledby="names-title">
+    <section aria-labelledby="names-title">
       <h2 id="names-title" className="title-m">
         {c.title}
       </h2>
