@@ -1,0 +1,44 @@
+HERO FILM: SOURCES AND LICENCES
+Checked on December 26, 2026. In order of appearance.
+
+1. Montreal skyline at dusk, from the air
+   Matthew Padilla, Pexels
+   https://www.pexels.com/video/aerial-view-of-montreal-skyline-at-dusk-32976287/
+   Source used: 3840x2160.
+
+2. Montreal metro (cropped to leave out the lit advertising)
+   German Korb, Pexels
+   https://www.pexels.com/video/subway-train-in-action-25961809/
+   Source used: 3840x2160. People on the platform are small and not the subject.
+
+3. Montreal downtown skyline at twilight
+   Matthew Padilla, Pexels
+   https://www.pexels.com/video/twilight-cityscape-of-montreal-s-downtown-skyline-40253745/
+   Source used: 3840x2160.
+
+4. Towers seen from below, moving clouds
+   Magda Ehlers, Pexels. The page does not name the city: do not present it as Montreal.
+   https://www.pexels.com/video/clouds-moves-by-the-wind-over-towering-buildings-2852289/
+   Source used: 1920x1080.
+
+5. Montreal downtown skyline at twilight, later in the same clip
+   Matthew Padilla, Pexels
+   https://www.pexels.com/video/twilight-cityscape-of-montreal-s-downtown-skyline-40253745/
+
+6. Montreal skyline at night
+   Matthew Padilla, Pexels
+   https://www.pexels.com/video/night-skyline-of-montreal-cityscape-40253746/
+   Source used: 3840x2160. Cropped to keep the lit towers and leave edge signs out of the frame.
+
+Replaced in this pass, because the earlier encodes were soft:
+- Night aerial 4696050, soft in the source itself.
+- Mixkit highway timelapse 50999, motion-blurred and not Montreal.
+
+LICENCES
+Pexels: https://www.pexels.com/license/
+  Free to use, including on websites. Editing allowed, no attribution required.
+  Not allowed: implying endorsement, reselling unaltered copies.
+
+All clips were trimmed, cropped, graded toward the brand green and muted.
+Desktop delivery is 1920x1080. Mobile delivery is 1080x1920.
+Do not caption the towers shot as Montreal.

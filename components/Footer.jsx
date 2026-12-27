@@ -2,75 +2,81 @@
 
 import Link from "next/link";
 import LanguageLink from "@/components/LanguageLink";
+import HoverWordmark from "@/components/ui/HoverWordmark";
 import Logo from "@/components/ui/Logo";
+import SocialIcon from "@/components/ui/SocialIcons";
 import { useLang } from "@/lib/i18n";
 import { CONTACT_EMAIL } from "@/lib/legal";
 import { withLocale } from "@/lib/locale";
 import { NAV_LINKS } from "@/lib/navLinks";
 import { SOCIAL_LINKS } from "@/lib/social";
 
+/** Its own framed block, so the page visibly ends before it starts. */
 export default function Footer() {
   const { t, lang } = useLang();
   const f = t.footer;
 
   return (
-    <footer className="border-t border-gold/45 bg-green-abyss">
-      <div className="shell py-14 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)] lg:gap-20">
+    <footer className="site-footer screen">
+      <div className="footer-panel screen-reveal">
+        <div className="footer-top">
           <div>
             <Link href={withLocale("/", lang)} className="inline-block">
               <Logo />
             </Link>
-            <p className="lede mt-6">{f.tagline}</p>
-            <p className="note mt-2">{f.location}</p>
+            <p className="title-m mt-7 max-w-[20ch] text-balance">{f.tagline}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[auto_auto_1fr] sm:gap-x-14">
-            <nav aria-label={f.nav}>
-              <ul>
-                {NAV_LINKS.map(({ key, href }) => (
-                  <li key={key}>
-                    <Link href={withLocale(href, lang)} className="quiet-link">
-                      {t.nav[key]}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <nav aria-label={f.follow}>
-              <ul>
-                {SOCIAL_LINKS.map(({ label, href }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="quiet-link"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="col-span-2 sm:col-span-1 lg:justify-self-end">
-              <a href={`mailto:${CONTACT_EMAIL}`} className="quiet-link">
-                {CONTACT_EMAIL}
-              </a>
-            </div>
+          <nav aria-label={f.nav}>
+            <ul className="footer-links">
+              {NAV_LINKS.map(({ key, href }) => (
+                <li key={key}>
+                  <Link href={withLocale(href, lang)} className="quiet-link">
+                    {t.nav[key]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="footer-links">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="quiet-link">
+              {CONTACT_EMAIL}
+            </a>
+            <p>{f.location}</p>
           </div>
         </div>
 
-        <div className="note mt-14 flex flex-col gap-x-8 gap-y-1 border-t border-gold/45 pt-6 md:flex-row md:items-center">
-          <Link href={withLocale("/mentions-legales", lang)} className="quiet-link">
-            {f.legal.notice}
-          </Link>
-          <Link href={withLocale("/confidentialite", lang)} className="quiet-link">
-            {f.legal.privacy}
-          </Link>
-          <LanguageLink />
-          <p className="mt-4 md:mt-0 md:ml-auto">{f.copyright}</p>
+        <div className="footer-meta">
+          <ul className="footer-social" aria-label={f.follow}>
+            {SOCIAL_LINKS.map(({ label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-link"
+                >
+                  <SocialIcon name={label} />
+                  <span className="sr-only">{label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="footer-legal">
+            <Link href={withLocale("/mentions-legales", lang)} className="quiet-link">
+              {f.legal.notice}
+            </Link>
+            <Link href={withLocale("/confidentialite", lang)} className="quiet-link">
+              {f.legal.privacy}
+            </Link>
+            <LanguageLink />
+            <p className="note">{f.copyright}</p>
+          </div>
         </div>
+
+        <div className="footer-rule" aria-hidden="true" />
+        <HoverWordmark />
       </div>
     </footer>
   );

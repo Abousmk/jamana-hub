@@ -9,18 +9,27 @@ export default function Hero() {
   const { t, lang } = useLang();
 
   return (
-    <section className="scene scene-first">
+    <section className="scene scene-first screen">
       <Film />
       <div className="shell scene-split">
         <div>
-          <h1 className="title-hero">
-            {t.hero.titleLines.map((line, i) => (
-              <span key={line} className="rise-line block" style={{ "--i": i }}>
-                {line}{" "}
-              </span>
-            ))}
+          <h1 className="title-hero" aria-label={t.hero.titleLines.join(" ")}>
+            <span className="title-hero-wide" aria-hidden="true">
+              {t.hero.titleLines.map((line, i) => (
+                <span key={line} className="rise-line block" style={{ "--i": i }}>
+                  {line}
+                </span>
+              ))}
+            </span>
+            <span className="title-hero-narrow" aria-hidden="true">
+              {(t.hero.titleLinesNarrow || t.hero.titleLines).map((line, i) => (
+                <span key={line} className="rise-line block" style={{ "--i": i }}>
+                  {line}
+                </span>
+              ))}
+            </span>
           </h1>
-          <p className="lede rise-line mt-5 md:mt-7" style={{ "--i": 4 }}>
+          <p className="lede rise-line mt-5 max-w-[28rem] md:mt-7" style={{ "--i": 4 }}>
             {t.hero.subtitle}
           </p>
         </div>

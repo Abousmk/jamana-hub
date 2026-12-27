@@ -1,19 +1,18 @@
 import { headers } from "next/headers";
-import { Aref_Ruqaa, Jost, Limelight } from "next/font/google";
+import { Aref_Ruqaa, Jost, Libre_Bodoni } from "next/font/google";
 import Providers from "@/components/Providers";
 import { buildPageMetadata, OG_IMAGE, organizationJsonLd, SEO } from "@/lib/seo";
 import "./globals.css";
 
-const titleFont = Limelight({
+const titleFont = Libre_Bodoni({
   variable: "--font-title",
-  subsets: ["latin"],
-  weight: "400",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
 const bodyFont = Jost({
   variable: "--font-body",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500"],
   display: "swap",
 });
@@ -73,6 +72,12 @@ export default async function RootLayout({ children }) {
       className={`${titleFont.variable} ${bodyFont.variable} ${arabicFont.variable}`}
     >
       <body suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('jamana-intro-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.introSkip='1'}catch(e){}",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

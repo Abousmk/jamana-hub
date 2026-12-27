@@ -1,0 +1,60 @@
+PHOTOGRAPHS: SOURCES AND LICENCES
+Checked on December 26, 2026. All photographs are from Pexels
+(https://www.pexels.com/license/): free to use, including on websites,
+editing allowed, no attribution required. Not allowed: implying endorsement,
+or selling unaltered copies.
+
+Places are named only when the source page names them. Islamic photographs
+below are not Montreal and are not captioned as Montreal. No identifiable
+faces are used in the living background.
+
+LIVING BACKGROUND AND NAME OF THE DAY
+- night.webp — Montreal from Mount Royal at night. Steve Chai.
+  https://www.pexels.com/photo/5206569/
+  Served at 2880x1920.
+- dome.webp — mosque dome and calligraphy. Zeynep Sena Açar. Not Montreal.
+  https://www.pexels.com/photo/19239505/
+  Original 3000x4000, served at 2400x3200.
+- glass.webp — dark mosque interior, stained glass. Beyzaa. Not Montreal.
+  https://www.pexels.com/photo/20592568/
+  Original 3774x5661, served at 2400x3600.
+- golden.webp — golden mosque dome, Cairo. Mohamed Abdelnaby. Not Montreal.
+  https://www.pexels.com/photo/stunning-interior-dome-of-historic-mosque-39654235/
+  Original 4800x3200, served at 3200x2134.
+- windows.webp — historic mosque interior with stained glass. Ayşegül Aytören.
+  Not Montreal.
+  https://www.pexels.com/photo/stunning-interior-of-historic-mosque-with-stained-glass-33773207/
+  Original 3264x4896, served at 2400x3600.
+- hall.webp — geometric mosque hall, Isfahan. AmirHadi Manavi Moghadam.
+  Not Montreal.
+  https://www.pexels.com/photo/intricate-architecture-isfahan-mosque-interior-40871495/
+  Original 9188x6125, served at 3200x2134.
+- lanterns.webp — mosque arches and hanging lanterns. Ayşegül. Not Montreal.
+  https://www.pexels.com/photo/ornate-interior-arches-with-hanging-lanterns-33565988/
+  Original 3024x4032, served at 2200x2934.
+- calligraphy.webp — sunlit mosque arch with Arabic calligraphy. Sevgi.
+  Not Montreal.
+  https://www.pexels.com/photo/sunlit-mosque-interior-with-arabic-calligraphy-30509741/
+  Original 3456x5184, served at 2400x3600.
+- stairs.webp — stone staircase. Paolo Motti. City not named on the page
+  used here: do not present it as Montreal.
+  https://www.pexels.com/photo/31688080/
+  Original 5997x3996, served at 2880x1920.
+
+OTHER PHOTOGRAPHS STILL IN THE REPO
+- street.webp — Old Montreal street. Matt Evanoff.
+  https://www.pexels.com/photo/41207820/  Served at 2400x3200.
+- hands.webp — hands. Daniel Reche.
+  https://www.pexels.com/photo/7109999/  Served at 2880x1920.
+- clock.webp — street clock, Old Montreal. William Finn.
+  https://www.pexels.com/photo/41517220/  Served at 2400x3613.
+- door.webp — open door. Benedek Kaufmann.
+  https://www.pexels.com/photo/18968224/
+  Original 5184x3456, served at 2880x1920.
+- facade.webp — stone entrance, Old Montreal. William Finn.
+  https://www.pexels.com/photo/41534954/  Served at 2400x3884.
+- river.webp and bridge.webp — frames from Pexels video 3881018.
+  The St. Lawrence at dusk, and the Jacques-Cartier bridge in winter.
+  Served at 2880x1620.
+
+Hero film sources are in public/film/SOURCES.txt.

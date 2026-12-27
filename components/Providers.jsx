@@ -2,7 +2,9 @@
 
 import Footer from "@/components/Footer";
 import LangSuggestBanner from "@/components/LangSuggestBanner";
+import Loader from "@/components/Loader";
 import Navbar from "@/components/Navbar";
+import SmoothScroll from "@/components/SmoothScroll";
 import { LangProvider, useLang } from "@/lib/i18n";
 
 function SkipLink() {
@@ -17,13 +19,16 @@ function SkipLink() {
 export default function Providers({ children }) {
   return (
     <LangProvider>
-      <SkipLink />
-      <LangSuggestBanner />
-      <Navbar />
-      <main id="contenu" tabIndex={-1}>
-        {children}
-      </main>
-      <Footer />
+      <SmoothScroll>
+        <Loader />
+        <SkipLink />
+        <LangSuggestBanner />
+        <Navbar />
+        <main id="contenu" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+      </SmoothScroll>
     </LangProvider>
   );
 }

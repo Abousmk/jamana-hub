@@ -2,9 +2,7 @@
 
 import NameOfDay from "@/components/sections/NameOfDay";
 import NamesCatalog from "@/components/sections/NamesCatalog";
-import Photo from "@/components/ui/Photo";
 import { useLang } from "@/lib/i18n";
-import { PHOTOS } from "@/lib/media";
 import { INSTAGRAM_URL } from "@/lib/social";
 
 export default function MediaView() {
@@ -13,9 +11,8 @@ export default function MediaView() {
 
   return (
     <>
-      <section className="scene scene-first dusk">
-        <Photo src={PHOTOS.river} position="60% 50%" eager />
-        <div className="shell names-split relative">
+      <section className="page">
+        <div className="shell names-split">
           <div>
             <h1 className="title-l">{m.title}</h1>
             <p className="copy mt-6">{m.intro}</p>

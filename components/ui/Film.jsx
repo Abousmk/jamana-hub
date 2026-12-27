@@ -9,10 +9,10 @@ const DESKTOP = "(min-width: 768px)";
 const AV1 = 'video/mp4; codecs="av01.0.08M.10"';
 
 function Poster() {
-  const common = { alt: "", sizes: "100vw", quality: 75, loading: "eager", fetchPriority: "high" };
+  const common = { alt: "", sizes: "100vw", quality: 90, loading: "eager", fetchPriority: "high" };
   const {
     props: { srcSet: desktop },
-  } = getImageProps({ ...common, src: FILM.desktop.poster, width: 2560, height: 1440 });
+  } = getImageProps({ ...common, src: FILM.desktop.poster, width: 1920, height: 1080 });
   const { props: mobile } = getImageProps({
     ...common,
     src: FILM.mobile.poster,
