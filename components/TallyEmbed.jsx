@@ -8,7 +8,7 @@ import { getTallyEmbedSrc, getTallyFormUrl } from "@/lib/tally";
 const WIDGET_SRC = "https://tally.so/widgets/embed.js";
 const WIDGET_TIMEOUT_MS = 6000;
 
-export default function TallyEmbed({ title, fallbackLabel }) {
+export default function TallyEmbed({ title, fallbackLabel, heading }) {
   const { lang } = useLang();
   const frameRef = useRef(null);
 
@@ -34,6 +34,12 @@ export default function TallyEmbed({ title, fallbackLabel }) {
   return (
     <div className="min-w-0">
       <div className="border border-gold/40 bg-green-deep px-3 py-6 sm:px-10 sm:py-10">
+        {heading ? (
+          <>
+            <h2 className="title-m px-2 sm:px-0">{heading}</h2>
+            <div className="join-dots" aria-hidden="true" />
+          </>
+        ) : null}
         <iframe
           key={lang}
           ref={frameRef}

@@ -10,9 +10,10 @@ import {
   getPublishedNames,
   searchNames,
 } from "@/lib/names";
-import { getLiveNameState } from "@/lib/namesCalendar";
+import { useLiveNameState } from "@/lib/useLiveNameState";
 
-const PAGE_SIZE = 12;
+// Even, so the two-column index always ends on a full row.
+const PAGE_SIZE = 8;
 
 function defaultTierId(liveJ) {
   if (liveJ == null) return "first33";
@@ -20,14 +21,16 @@ function defaultTierId(liveJ) {
 }
 
 /** Index of the published Names: thirds of the series, search and category. */
-export default function NamesCatalog() {
+export default function NamesCatalog({ initial }) {
   const { t, lang } = useLang();
   const c = t.namesCatalog;
 
-  const [live] = useState(() => getLiveNameState(new Date()));
+  const live = useLiveNameState(initial);
   const isCompleted = live.status === "completed";
 
-  const [tierId, setTierId] = useState(() => defaultTierId(live.j));
+  // Follows the live tier until the visitor picks one.
+  const [picked, setTierId] = useState(null);
+  const tierId = picked ?? defaultTierId(live.j);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [page, setPage] = useState(1);
@@ -44,7 +47,8 @@ export default function NamesCatalog() {
     });
   }, [searching, query, category, tierId, isCompleted, live.j]);
 
-  const visible = names.slice(0, page * PAGE_SIZE);
+  // A search or a category shows every match at once.
+  const visible = searching ? names : names.slice(0, page * PAGE_SIZE);
 
   const onTier = (id) => {
     setTierId(id);
@@ -55,9 +59,9 @@ export default function NamesCatalog() {
 
   return (
     <section aria-labelledby="names-title">
-      <h2 id="names-title" className="title-m">
+      <h3 id="names-title" className="title-m">
         {c.title}
-      </h2>
+      </h3>
 
       <div className="mt-6 flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
         <div role="group" aria-label={c.tiersLabel} className="flex flex-wrap gap-x-8">
@@ -110,7 +114,9 @@ export default function NamesCatalog() {
           ? c.empty
           : names.length === 1
             ? c.resultOne
-            : c.resultMany.replace("{count}", String(names.length))}
+            : visible.length < names.length
+              ? c.shown.replace("{shown}", String(visible.length)).replace("{count}", String(names.length))
+              : c.resultMany.replace("{count}", String(names.length))}
       </p>
 
       <ul className="names-index mt-4">
@@ -126,21 +132,33 @@ export default function NamesCatalog() {
                 {lang === "en" ? name.meaningEn : name.meaningFr}
               </span>
             </span>
-            <span className="arabic text-[2rem] text-gold-light" dir="rtl" lang="ar">
-              {name.arabic}
-            </span>
+            {name.pair ? (
+              <span className="arabic text-right text-[1.5rem] leading-[1.5] text-gold-light sm:text-[1.75rem]" dir="rtl" lang="ar">
+                <span className="block whitespace-nowrap">{name.pair[0].arabic}</span>
+                <span className="block whitespace-nowrap">وَ{name.pair[1].arabic}</span>
+              </span>
+            ) : (
+              <span className="arabic text-[2rem] text-gold-light" dir="rtl" lang="ar">
+                {name.arabic}
+              </span>
+            )}
           </li>
         ))}
       </ul>
 
       {visible.length < names.length ? (
-        <button
-          type="button"
-          onClick={() => setPage((p) => p + 1)}
-          className="text-link mt-8 min-h-11 cursor-pointer"
-        >
-          {c.seeMore}
-        </button>
+        <div className="names-more">
+          <button
+            type="button"
+            onClick={() => {
+              setTierId(tierId);
+              setPage((p) => p + 1);
+            }}
+            className="btn"
+          >
+            {c.seeMore}
+          </button>
+        </div>
       ) : null}
     </section>
   );

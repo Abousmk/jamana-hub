@@ -17,8 +17,11 @@ const smooth = (v) => {
  * Real photographs behind a section. Scroll moves each plane at its own speed,
  * zooms slowly and crossfades to the next picture. Reduced motion keeps the
  * first photograph still. Off-screen sections stop updating.
+ *
+ * `cues` ties the crossfades to a pinned section: one [from, to] pair for each
+ * scene after the first, as fractions of the pinned scroll.
  */
-export default function LivingBackground({ scenes, className = "", triggerRef }) {
+export default function LivingBackground({ scenes, className = "", triggerRef, cues }) {
   const rootRef = useRef(null);
 
   useEffect(() => {
@@ -32,6 +35,7 @@ export default function LivingBackground({ scenes, className = "", triggerRef })
     const narrow = window.matchMedia("(max-width: 767px)").matches;
     let visible = true;
     let last = -1;
+    let span = { height: host.offsetHeight, view: window.innerHeight };
 
     const paint = (p) => {
       if (!visible) return;
@@ -39,10 +43,20 @@ export default function LivingBackground({ scenes, className = "", triggerRef })
       last = p;
       const n = layers.length;
       const travel = n <= 1 ? 0 : p * (n - 1);
+      let shown = null;
+      if (cues) {
+        const { height, view } = span;
+        const pinned = (p * (height + view) - view) / Math.max(1, height - view);
+        shown = cues.map(([from, to]) => smooth((pinned - from) / (to - from)));
+      }
 
       layers.forEach((layer, i) => {
         let opacity = 0;
-        if (n === 1) opacity = 1;
+        if (shown) {
+          // The incoming photograph fades in over the one it replaces.
+          const covered = i < n - 1 && shown[i] >= 1;
+          opacity = covered ? 0 : i === 0 ? 1 : shown[i - 1];
+        } else if (n === 1) opacity = 1;
         else if (i === 0) opacity = 1 - smooth(travel / 0.72);
         else if (i === n - 1) opacity = smooth((travel - (n - 1.72)) / 0.72);
         else {
@@ -94,6 +108,11 @@ export default function LivingBackground({ scenes, className = "", triggerRef })
         start: "top bottom",
         end: "bottom top",
         scrub: 0.55,
+        onRefresh: () => {
+          span = { height: host.offsetHeight, view: window.innerHeight };
+          last = -1;
+          paint(state.p);
+        },
       },
     });
 
@@ -102,23 +121,58 @@ export default function LivingBackground({ scenes, className = "", triggerRef })
       tween.kill();
       watch.disconnect();
     };
-  }, [scenes, triggerRef]);
+  }, [scenes, triggerRef, cues]);
 
   return (
     <div ref={rootRef} className={`living-bg ${className}`} aria-hidden="true">
       {scenes.map((scene, i) => (
-        <div key={scene.src} className="living-layer" style={{ opacity: i === 0 ? 1 : 0 }}>
-          <div className="living-plane">
-            <Image
-              src={scene.src}
-              alt=""
-              fill
-              sizes="100vw"
-              quality={90}
-              loading={i === 0 ? "eager" : "lazy"}
-              className="object-cover"
-              style={{ objectPosition: scene.position || "50% 50%" }}
-            />
+        <div
+          key={scene.src}
+          className="living-layer"
+          style={{ opacity: i === 0 ? 1 : 0, background: cues ? "var(--abyss)" : undefined }}
+        >
+          <div
+            className="living-plane"
+            data-wide={scene.wide ? "" : undefined}
+            data-lift={scene.lift ? "" : undefined}
+            style={{
+              opacity: scene.dim,
+              "--pos": scene.position || "50% 50%",
+              "--pos-tablet": scene.tablet || scene.position || "50% 50%",
+              "--pos-mobile": scene.mobile || scene.tablet || scene.position || "50% 50%",
+              "--zoom-mobile": scene.mobileZoom,
+              "--lift": scene.lift,
+              ...(scene.wide && {
+                "--wide-h": scene.wide.height,
+                "--wide-top": scene.wide.top,
+                "--wide-x": scene.wide.x,
+                "--ratio": scene.wide.ratio,
+                "--wide-l": scene.wide.fadeLeft,
+                "--wide-r": scene.wide.fadeRight,
+              }),
+            }}
+          >
+            {scene.wide ? (
+              <Image
+                src={scene.src}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 640px, 64px"
+                quality={75}
+                className="living-backdrop"
+              />
+            ) : null}
+            <div className="living-frame">
+              <Image
+                src={scene.src}
+                alt=""
+                fill
+                sizes={scene.sizes || "100vw"}
+                quality={90}
+                loading={i === 0 ? "eager" : "lazy"}
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       ))}

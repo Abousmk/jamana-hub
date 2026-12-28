@@ -1,47 +1,54 @@
 PHOTOGRAPHS: SOURCES AND LICENCES
-Checked on December 26, 2026. All photographs are from Pexels
-(https://www.pexels.com/license/): free to use, including on websites,
-editing allowed, no attribution required. Not allowed: implying endorsement,
-or selling unaltered copies.
+Checked on December 26 and 27, 2026.
 
-Places are named only when the source page names them. Islamic photographs
-below are not Montreal and are not captioned as Montreal. No identifiable
-faces are used in the living background.
+Licences:
+- Pexels License: https://www.pexels.com/license/
+  Free to use, including on websites, editing allowed, no attribution
+  required. Not allowed: implying endorsement, or selling unaltered copies.
+- Unsplash License: https://unsplash.com/license
+  Free to use, including commercial websites. No attribution required.
+  Not allowed: selling unaltered copies, or compiling photos to replicate a
+  similar or competing service.
 
-LIVING BACKGROUND AND NAME OF THE DAY
-- night.webp — Montreal from Mount Royal at night. Steve Chai.
-  https://www.pexels.com/photo/5206569/
-  Served at 2880x1920.
-- dome.webp — mosque dome and calligraphy. Zeynep Sena Açar. Not Montreal.
-  https://www.pexels.com/photo/19239505/
-  Original 3000x4000, served at 2400x3200.
-- glass.webp — dark mosque interior, stained glass. Beyzaa. Not Montreal.
-  https://www.pexels.com/photo/20592568/
-  Original 3774x5661, served at 2400x3600.
-- golden.webp — golden mosque dome, Cairo. Mohamed Abdelnaby. Not Montreal.
-  https://www.pexels.com/photo/stunning-interior-dome-of-historic-mosque-39654235/
-  Original 4800x3200, served at 3200x2134.
-- windows.webp — historic mosque interior with stained glass. Ayşegül Aytören.
-  Not Montreal.
-  https://www.pexels.com/photo/stunning-interior-of-historic-mosque-with-stained-glass-33773207/
-  Original 3264x4896, served at 2400x3600.
-- hall.webp — geometric mosque hall, Isfahan. AmirHadi Manavi Moghadam.
-  Not Montreal.
-  https://www.pexels.com/photo/intricate-architecture-isfahan-mosque-interior-40871495/
-  Original 9188x6125, served at 3200x2134.
-- lanterns.webp — mosque arches and hanging lanterns. Ayşegül. Not Montreal.
-  https://www.pexels.com/photo/ornate-interior-arches-with-hanging-lanterns-33565988/
-  Original 3024x4032, served at 2200x2934.
-- calligraphy.webp — sunlit mosque arch with Arabic calligraphy. Sevgi.
-  Not Montreal.
-  https://www.pexels.com/photo/sunlit-mosque-interior-with-arabic-calligraphy-30509741/
-  Original 3456x5184, served at 2400x3600.
-- stairs.webp — stone staircase. Paolo Motti. City not named on the page
-  used here: do not present it as Montreal.
-  https://www.pexels.com/photo/31688080/
-  Original 5997x3996, served at 2880x1920.
+Places are named only when the source page names them. None of the
+photographs below is Montreal, and none is captioned as Montreal.
+They were resized, and some cropped, without colour grading.
 
-OTHER PHOTOGRAPHS STILL IN THE REPO
+HOMEPAGE BACKGROUNDS
+- minaret-moon.webp — minaret and dome with the moon at dusk, Istanbul, Turkey.
+  Yusuf Kaya, Pexels.
+  https://www.pexels.com/photo/mosque-in-istanbul-in-evening-19001090/
+  Original 2249x4000, served at 2249x4000.
+  Used for "Pourquoi Jamana existe" and, framed on the dome, the invitation.
+- night-city.webp — aerial night view of Toronto, ON, Canada. Blue Arauz, Pexels.
+  https://www.pexels.com/photo/aerial-view-of-city-buildings-during-night-time-10449408/
+  Original 2955x3940, served at 2200x2933.
+  Used for "L'isolement".
+- quran-stand.webp — Quran on a wooden stand in the Grand Mosque, Kuwait City.
+  Optical Chemist, Pexels.
+  https://www.pexels.com/photo/elegant-interior-of-grand-mosque-in-kuwait-city-36259465/
+  Original 7870x5306, served at 2880x1942.
+  Used for "La conviction".
+- hagia-sophia.webp — Hagia Sophia interior, Istanbul, Turkey. fotovegraf, Pexels.
+  https://www.pexels.com/photo/people-are-sitting-in-a-large-room-with-a-large-chandelier-27397438/
+  Original 4472x7952, cropped to the Allah medallion and the chandeliers and
+  served at 2400x2569. The people in the lower part of the frame were cropped out.
+  Used for "Le rassemblement".
+- quran-cover.webp — Quran cover with gold ornament ("Madina Quran"),
+  Bandung, Indonesia. Sidik Kurniawan, Unsplash.
+  https://unsplash.com/photos/book-with-gold-calligraphy-cover-hiFpJqA4FcE
+  Licence: Unsplash License.
+  Original 2826x3532, cropped and served at 2200x2145.
+  Used for the Name of the day.
+
+FOOTER BACKGROUND
+- starry-mosque.webp — Suleymaniye Mosque under a starry sky, Istanbul.
+  Fatih Doğrul, Pexels.
+  https://www.pexels.com/photo/suleymaniye-mosque-during-night-10330046/
+  Original 3375x6000, cropped and served at 1800x2240.
+  Shown at a very low opacity behind every footer.
+
+OTHER PHOTOGRAPHS STILL IN THE REPO (Pexels)
 - street.webp — Old Montreal street. Matt Evanoff.
   https://www.pexels.com/photo/41207820/  Served at 2400x3200.
 - hands.webp — hands. Daniel Reche.
@@ -58,3 +65,12 @@ OTHER PHOTOGRAPHS STILL IN THE REPO
   Served at 2880x1620.
 
 Hero film sources are in public/film/SOURCES.txt.
+
+MEDIA PAGE HERO (checked on December 27, 2026)
+- camera.webp — back of a digital camera on a textured surface. C. ISO, Pexels.
+  https://www.pexels.com/photo/top-view-of-digital-camera-15614613/
+  Original 7325x5494, cropped and served at 2400x1800. Graded toward the brand
+  green. The maker's logo and model name were removed. The first frame of
+  media-montreal.mp4 is set into the screen as a still, and the media-*.mp4
+  clips listed in public/film/SOURCES.txt play over it.
+  Licence: https://www.pexels.com/license/

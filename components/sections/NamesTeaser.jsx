@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import NameOfDay from "@/components/sections/NameOfDay";
@@ -9,21 +9,8 @@ import Reveal from "@/components/ui/Reveal";
 import { useLang } from "@/lib/i18n";
 import { getLatestWork } from "@/lib/latestWork";
 import { withLocale } from "@/lib/locale";
-import { NIGHT_SCENES } from "@/lib/media";
-import { getLiveNameJ, getLiveNameState, getNameByJ } from "@/lib/namesCalendar";
-
-/** Checked every minute, so a page left open moves on at 19:00 by itself. */
-function subscribe(onChange) {
-  const timer = window.setInterval(onChange, 60_000);
-  document.addEventListener("visibilitychange", onChange);
-  return () => {
-    window.clearInterval(timer);
-    document.removeEventListener("visibilitychange", onChange);
-  };
-}
-
-const readCalendar = () =>
-  getLiveNameState(new Date()).status === "completed" ? "completed" : getLiveNameJ(new Date());
+import { NAME_SCENES } from "@/lib/media";
+import { useLiveNameState } from "@/lib/useLiveNameState";
 
 function LatestWork() {
   const { t, lang } = useLang();
@@ -66,7 +53,7 @@ function LatestWork() {
 }
 
 /**
- * Set in the night sky above the city. Shows the Name of the day while the
+ * Set above a Quran cover. Shows the Name of the day while the
  * series runs, then the latest work. It stays pinned while the next section
  * slides over it: when it is taller than the screen, it pins on its last screen.
  */
@@ -74,11 +61,11 @@ export default function NamesTeaser({ initial }) {
   const { t, lang } = useLang();
   const n = t.noms99;
   const ref = useRef(null);
-  const live = useSyncExternalStore(subscribe, readCalendar, () => initial);
-  const name = typeof live === "number" ? getNameByJ(live) : null;
+  const { status, name } = useLiveNameState(initial);
 
   useEffect(() => {
     const el = ref.current;
+    if (!el) return undefined;
     const resize = new ResizeObserver(() => {
       el.style.setProperty("--h", `${el.offsetHeight}px`);
     });
@@ -88,9 +75,9 @@ export default function NamesTeaser({ initial }) {
 
   return (
     <section ref={ref} className="night screen">
-      <LivingBackground scenes={NIGHT_SCENES} className="night-photo" triggerRef={ref} />
+      <LivingBackground scenes={NAME_SCENES} className="night-photo" triggerRef={ref} />
       <div className="shell relative screen-reveal">
-        {live === "completed" ? (
+        {status === "completed" ? (
           <LatestWork />
         ) : (
           <div className="names-split">

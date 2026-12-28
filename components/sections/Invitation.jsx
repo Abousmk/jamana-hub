@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
 import LivingBackground from "@/components/ui/LivingBackground";
 import Reveal from "@/components/ui/Reveal";
@@ -20,7 +21,13 @@ export default function Invitation() {
           <h2 className="title-l invitation-title">
             {s.title.split(/(?<=\.)\s+/).map((line) => (
               <span key={line} className="block">
-                {line}
+                {/* A long sentence breaks after its comma. */}
+                {line.split(/(?<=,)\s+/).map((clause, i) => (
+                  <Fragment key={clause}>
+                    {i > 0 ? " " : null}
+                    <span className="inline-block">{clause}</span>
+                  </Fragment>
+                ))}
               </span>
             ))}
           </h2>

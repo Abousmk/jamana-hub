@@ -42,3 +42,23 @@ Pexels: https://www.pexels.com/license/
 All clips were trimmed, cropped, graded toward the brand green and muted.
 Desktop delivery is 1920x1080. Mobile delivery is 1080x1920.
 Do not caption the towers shot as Montreal.
+
+MEDIA PAGE CLIPS: SOURCES AND LICENCES
+Checked on December 27, 2026. These play on the camera screen of the /media hero.
+
+1. media-montreal.mp4 — aerial view of downtown Montreal
+   Matthew Padilla, Pexels
+   https://www.pexels.com/video/aerial-drone-view-of-montreal-cityscape-33178944/
+
+2. media-medina.mp4 — Al-Masjid an-Nabawi, Medina, at sunset
+   Aamir Somewhere, Pexels
+   https://www.pexels.com/video/the-mosque-medina-18775984/
+
+3. media-mountains.mp4 — aerial view of green mountain forests
+   MuffinLand, Pexels. The page does not name the place.
+   https://www.pexels.com/video/stunning-aerial-view-of-green-mountain-forests-29639367/
+
+Sources used: 1920x1080 renditions of 3840x2160 originals. Each clip is trimmed
+to 6 seconds, cropped to the camera screen's ratio, lightly graded, muted and
+served at 800x580. The matching .webp files are their first frames.
+Licence: https://www.pexels.com/license/ (see above).

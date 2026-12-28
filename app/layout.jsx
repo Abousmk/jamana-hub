@@ -1,20 +1,26 @@
 import { headers } from "next/headers";
-import { Aref_Ruqaa, Jost, Libre_Bodoni } from "next/font/google";
+import { Aref_Ruqaa } from "next/font/google";
+import localFont from "next/font/local";
 import Providers from "@/components/Providers";
 import { buildPageMetadata, OG_IMAGE, organizationJsonLd, SEO } from "@/lib/seo";
 import "./globals.css";
 
-const titleFont = Libre_Bodoni({
+// Latin subsets of two SIL Open Font License families (licences in ./fonts).
+// Loading only the Latin glyphs keeps the Japanese ranges out of the CSS.
+const titleFont = localFont({
+  src: "./fonts/shippori-mincho-b1-500.woff2",
   variable: "--font-title",
-  subsets: ["latin", "latin-ext"],
+  weight: "500",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const bodyFont = Jost({
+const bodyFont = localFont({
+  src: "./fonts/noto-serif-jp-latin.woff2",
   variable: "--font-body",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
+  weight: "400 600",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const arabicFont = Aref_Ruqaa({

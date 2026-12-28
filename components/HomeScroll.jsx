@@ -71,12 +71,12 @@ export default function HomeScroll() {
     const html = document.documentElement;
     html.dataset.homeSnap = "1";
 
-    const screens = gsap.utils.toArray(".screen");
+    const screens = gsap.utils.toArray(".screen, .site-footer");
     const reveals = [];
 
     screens.forEach((screen) => {
-      const inner = screen.querySelector(".screen-reveal");
-      if (!inner || reduced) return;
+      const inner = gsap.utils.toArray(".screen-reveal", screen);
+      if (!inner.length || reduced) return;
       const tween = gsap.fromTo(
         inner,
         { y: 56, opacity: 0.18 },
@@ -125,7 +125,9 @@ export default function HomeScroll() {
     let idle = 0;
     let snaps = collectSnaps();
 
+    let disposed = false;
     const refresh = () => {
+      if (disposed) return;
       snaps = collectSnaps();
       ScrollTrigger.refresh();
     };
@@ -142,6 +144,11 @@ export default function HomeScroll() {
 
     const settle = () => {
       if (locked || snapping) return;
+      // Let a programmatic scroll, such as back to top, finish first.
+      if (lenisRef.travelling) {
+        idle = window.setTimeout(settle, 140);
+        return;
+      }
       snaps = collectSnaps();
       const y = window.scrollY;
       const target = nearest(snaps, y);
@@ -174,6 +181,7 @@ export default function HomeScroll() {
     const later = window.setTimeout(refresh, 400);
 
     return () => {
+      disposed = true;
       delete html.dataset.homeSnap;
       window.clearTimeout(idle);
       window.clearTimeout(later);
@@ -182,9 +190,10 @@ export default function HomeScroll() {
       window.removeEventListener("resize", refresh);
       window.removeEventListener(SCROLL_LOCK_EVENT, lock);
       window.removeEventListener(SCROLL_UNLOCK_EVENT, unlock);
+      // The footer outlives the homepage, so its inline styles must go too.
       reveals.forEach((tween) => {
         tween.scrollTrigger?.kill();
-        tween.kill();
+        tween.revert();
       });
       heroTween?.scrollTrigger?.kill();
       heroTween?.kill();

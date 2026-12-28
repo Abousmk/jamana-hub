@@ -1,4 +1,5 @@
 import MediaView from "@/components/pages/MediaView";
+import { getLiveNameKey } from "@/lib/namesCalendar";
 import { buildPageMetadata, SEO } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -9,5 +10,5 @@ export const metadata = buildPageMetadata({
 });
 
 export default function MediaPage() {
-  return <MediaView />;
+  return <MediaView initial={getLiveNameKey(new Date())} />;
 }

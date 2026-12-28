@@ -3,10 +3,10 @@ import Hero from "@/components/sections/Hero";
 import Invitation from "@/components/sections/Invitation";
 import LogoStory from "@/components/sections/LogoStory";
 import NamesTeaser from "@/components/sections/NamesTeaser";
-import { getLiveNameState } from "@/lib/namesCalendar";
+import { getLiveNameKey } from "@/lib/namesCalendar";
 
 export default function HomeView() {
-  const { status, j } = getLiveNameState(new Date());
+  const initial = getLiveNameKey(new Date());
 
   return (
     <>
@@ -14,7 +14,7 @@ export default function HomeView() {
       <Hero />
       <LogoStory />
       <div className="cover">
-        <NamesTeaser initial={status === "completed" ? "completed" : j} />
+        <NamesTeaser initial={initial} />
         <Invitation />
       </div>
     </>

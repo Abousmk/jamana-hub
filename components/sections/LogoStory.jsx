@@ -21,6 +21,14 @@ const GONE = [
 
 const CREAM = "#F5F0E3";
 
+/** Timeline units, about one screen of scroll each. */
+const STEPS = [0.55, 2.05, 3.55];
+const LEAVE = 5.15;
+const SPAN = LEAVE + 1.74 + 0.3 + 0.7;
+
+/** Each photograph crossfades while the next step's words arrive. */
+const PHOTO_CUES = STEPS.map((step) => [step / SPAN, (step + 0.85) / SPAN]);
+
 function Words({ text }) {
   return text.split(" ").map((word, i) => (
     <span key={`${word}-${i}`}>
@@ -66,12 +74,13 @@ export default function LogoStory() {
         const panels = gsap.utils.toArray(".story-panel", root);
         const board = root.querySelector(".story-stats");
         const ctx = canvas.getContext("2d");
+        if (!stage || !slotA || !slotB || !board || !ctx || panels.length <= STEPS.length) return undefined;
         const drawEmblem = createEmblem({ particles: wide ? 900 : 480 });
 
         const state = { crescent: 0, ring: 0, up: 0, down: 0, focus: 0, land: 0 };
         const fields = Object.keys(state);
         const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-        let box = { w: 0, h: 0, a: null, b: null };
+        let box = { w: 0, h: 0, a: null, b: null, copy: 0 };
         let visible = false;
         let last = "";
 
@@ -86,18 +95,19 @@ export default function LogoStory() {
               size: Math.min(r.width, r.height),
             };
           };
-          box = { w: frame.width, h: frame.height, a: read(slotA), b: read(slotB) };
+          const copy = read(panels[1] || panels[0]);
+          box = { w: frame.width, h: frame.height, a: read(slotA), b: read(slotB), copy: copy.y };
           canvas.width = Math.round(box.w * ratio);
           canvas.height = Math.round(box.h * ratio);
           ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
           last = "";
         };
 
-        // A soft patch of ground colour that quiets the city behind the words.
-        const veil = (cx, cy, rx, ry, rgb) => {
+        // A soft patch of ground colour that quiets the photograph behind the words.
+        const veil = (cx, cy, rx, ry, rgb, strength = 1) => {
           const fill = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-          fill.addColorStop(0, `rgba(${rgb}, 0.88)`);
-          fill.addColorStop(0.6, `rgba(${rgb}, 0.7)`);
+          fill.addColorStop(0, `rgba(${rgb}, ${0.88 * strength})`);
+          fill.addColorStop(0.6, `rgba(${rgb}, ${0.7 * strength})`);
           fill.addColorStop(1, `rgba(${rgb}, 0)`);
           ctx.save();
           ctx.translate(cx, cy);
@@ -134,8 +144,8 @@ export default function LogoStory() {
           const reach = dawn * Math.hypot(Math.max(far.x, w - far.x), Math.max(far.y, h - far.y)) * 1.02;
 
           if (dawn < 1) {
-            if (wide) veil(w * 0.22, h * 0.6, w * 0.34, h * 0.24, "10, 28, 21");
-            else veil(w * 0.4, h * 0.7, w * 0.8, h * 0.1, "10, 28, 21");
+            if (wide) veil(w * 0.22, h * 0.56, w * 0.34, h * 0.24, "10, 28, 21");
+            else veil(w * 0.4, box.copy, w * 0.9, h * 0.16, "10, 28, 21", 0.8);
           }
           if (dawn > 0) {
             ctx.save();
@@ -203,7 +213,7 @@ export default function LogoStory() {
             .fromTo(bodies[to], { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power2.out" }, at + 0.44);
         };
 
-        const steps = [0.55, 2.05, 3.55];
+        const steps = STEPS;
         tl.to(state, { crescent: 1, duration: 1, ease: "sine.inOut" }, steps[0]);
         swap(0, 1, steps[0] + 0.06);
         tl.to(state, { up: 1, duration: 0.88, ease: "sine.inOut" }, steps[1])
@@ -213,7 +223,7 @@ export default function LogoStory() {
           .to(state, { focus: 1, duration: 1, ease: "sine.inOut" }, steps[2] + 0.1);
         swap(2, 3, steps[2] + 0.06);
 
-        const leave = 5.15;
+        const leave = LEAVE;
         swap(3, 0, leave - 0.05);
         tl.to(state, { land: 1, duration: 1.7 }, leave)
           .set(board, { opacity: 1 }, leave + 1.1)
@@ -270,7 +280,7 @@ export default function LogoStory() {
   return (
     <section ref={rootRef} className="story" aria-label={title}>
       <div className="story-stage">
-        <LivingBackground scenes={STORY_SCENES} triggerRef={rootRef} />
+        <LivingBackground scenes={STORY_SCENES} triggerRef={rootRef} cues={PHOTO_CUES} />
         <canvas ref={canvasRef} className="story-canvas" aria-hidden="true" />
         <div className="story-slot" aria-hidden="true" />
         <div className="story-slot-stats" aria-hidden="true" />
