@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LanguageLink from "@/components/LanguageLink";
+import NavTabs from "@/components/NavTabs";
 import Logo from "@/components/ui/Logo";
 import TextRoll from "@/components/ui/TextRoll";
 import { useLang } from "@/lib/i18n";
@@ -32,6 +33,16 @@ export default function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // The overlay belongs to the phone menu. The full bar takes over above that.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 768px)");
+    const onChange = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
   }, []);
 
   const menuOpen = open && openedPath === pathname;
@@ -100,35 +111,21 @@ export default function Navbar() {
           <Link href={withLocale("/", lang)} className="shrink-0" onClick={close}>
             <Logo priority className="arrive" />
           </Link>
-          <div className="flex items-center gap-4 md:gap-6">
-            <nav className="hidden items-center gap-8 md:flex" aria-label={t.nav.label}>
-              {NAV_LINKS.filter(({ href }) => href !== "/").map(({ key, href }) => (
-                <Link
-                  key={key}
-                  href={withLocale(href, lang)}
-                  aria-current={current === href ? "page" : undefined}
-                  className="quiet-link"
-                >
-                  {t.nav[key]}
-                </Link>
-              ))}
-              <LanguageLink short />
-            </nav>
-            <button
-              ref={buttonRef}
-              type="button"
-              className="menu-toggle"
-              aria-expanded={menuOpen}
-              aria-controls="site-menu"
-              onClick={toggleMenu}
-            >
-              <span className="sr-only">{menuOpen ? t.nav.close : t.nav.open}</span>
-              <span className="menu-toggle-bars" data-open={menuOpen} aria-hidden="true">
-                <span />
-                <span />
-              </span>
-            </button>
-          </div>
+          <NavTabs current={current} />
+          <button
+            ref={buttonRef}
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            onClick={toggleMenu}
+          >
+            <span className="sr-only">{menuOpen ? t.nav.close : t.nav.open}</span>
+            <span className="menu-toggle-bars" data-open={menuOpen} aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </button>
         </div>
       </header>
 

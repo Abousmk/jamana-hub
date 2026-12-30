@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { MotionConfig, motion } from "framer-motion";
-import TallyEmbed from "@/components/TallyEmbed";
+import JoinForm from "@/components/JoinForm";
 import SocialIcon from "@/components/ui/SocialIcons";
 import { useLang } from "@/lib/i18n";
 import { CONTACT_EMAIL } from "@/lib/legal";
@@ -96,7 +96,16 @@ export default function PostulerView() {
         </header>
 
         <div className="join-grid">
-          <motion.aside className="join-side" {...fadeUp(1)} viewport={{ once: true, amount: "some" }}>
+          <motion.div className="join-form" {...fadeUp(1)} viewport={{ once: true, amount: "some" }}>
+            <JoinForm heading={p.formTitle} />
+            <p className="mt-4">
+              <Link href={withLocale("/", lang)} className="text-link">
+                {p.back}
+              </Link>
+            </p>
+          </motion.div>
+
+          <motion.aside className="join-side" {...fadeUp(2)} viewport={{ once: true, amount: "some" }}>
             <h2 className="title-m">{p.contactTitle}</h2>
             <p className="copy mt-3">{p.contactLead}</p>
             <ul className="join-contacts">
@@ -119,20 +128,6 @@ export default function PostulerView() {
             </ul>
             <LazyGlobe label={p.globeLabel} city={p.globeCity} />
           </motion.aside>
-
-          <motion.div
-            className="join-form"
-            data-lenis-prevent
-            {...fadeUp(2)}
-            viewport={{ once: true, amount: "some" }}
-          >
-            <TallyEmbed title={p.title} heading={p.formTitle} fallbackLabel={p.fallback} />
-            <p className="mt-4">
-              <Link href={withLocale("/", lang)} className="text-link">
-                {p.back}
-              </Link>
-            </p>
-          </motion.div>
         </div>
       </div>
     </MotionConfig>

@@ -5,12 +5,12 @@ import Film from "@/components/ui/Film";
 import { useLang } from "@/lib/i18n";
 import { withLocale } from "@/lib/locale";
 
-export default function Hero() {
+export default function Hero({ filmActive = true, filmControl = true }) {
   const { t, lang } = useLang();
 
   return (
     <section className="scene scene-first screen">
-      <Film />
+      <Film active={filmActive} control={filmControl} />
       <div className="shell scene-split">
         <div>
           <h1 className="title-hero" aria-label={t.hero.titleLines.join(" ")}>

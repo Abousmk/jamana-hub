@@ -29,7 +29,7 @@ function LegalSection({ section }) {
         </p>
       ))}
       {section.items?.length ? (
-        <ul className="copy mt-4 list-disc space-y-2 pl-5 [overflow-wrap:anywhere]">
+        <ul className="copy mt-4 list-disc space-y-2 pl-5 text-pretty [overflow-wrap:anywhere]">
           {section.items.map((item) => (
             <li key={item}>{item}</li>
           ))}

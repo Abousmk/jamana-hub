@@ -24,9 +24,15 @@ function maxScroll() {
   return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 }
 
-/** Settled stops: hero, each logo-story beat, Nom du jour, invitation, footer. */
+/** Settled stops: hero, the two beats inside the film, each logo-story beat,
+ * Nom du jour, invitation, footer. */
 function collectSnaps() {
   const points = [0];
+  const dive = document.querySelector(".dive");
+  if (dive?.dataset.snaps) {
+    const travel = Math.max(0, dive.offsetHeight - window.innerHeight);
+    dive.dataset.snaps.split(",").forEach((p) => points.push(pageTop(dive) + travel * Number(p)));
+  }
   const story = document.querySelector(".story");
   if (story) {
     const top = pageTop(story);
@@ -58,6 +64,22 @@ function collectSnaps() {
 
 function nearest(points, y) {
   return points.reduce((best, point) => (Math.abs(point - y) < Math.abs(best - y) ? point : best), points[0] ?? 0);
+}
+
+/**
+ * From the hero to the first step of the story the stops are far apart, so a
+ * clear movement carries on to the next one instead of falling back.
+ */
+function settlePoint(points, y, from) {
+  const dive = document.querySelector(".dive");
+  const next = nearest(points, y);
+  if (!dive?.dataset.snaps) return next;
+  const end = pageTop(dive) + dive.offsetHeight;
+  if (y > (points.find((p) => p >= end) ?? end)) return next;
+  const moved = y - from;
+  if (Math.abs(moved) < window.innerHeight * 0.14) return next;
+  if (moved > 0) return points.find((p) => p >= y - 3) ?? next;
+  return points.findLast((p) => p <= y + 3) ?? next;
 }
 
 /**
@@ -95,21 +117,6 @@ export default function HomeScroll() {
       reveals.push(tween);
     });
 
-    const heroFilm = document.querySelector(".scene-first .film");
-    let heroTween;
-    if (heroFilm && !reduced) {
-      heroTween = gsap.to(heroFilm, {
-        yPercent: 16,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".scene-first",
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.5,
-        },
-      });
-    }
-
     if (reduced) {
       return () => {
         delete html.dataset.homeSnap;
@@ -124,6 +131,7 @@ export default function HomeScroll() {
     let snapping = false;
     let idle = 0;
     let snaps = collectSnaps();
+    let settledAt = window.scrollY;
 
     let disposed = false;
     const refresh = () => {
@@ -134,12 +142,16 @@ export default function HomeScroll() {
 
     const scrollTo = (y) => {
       const lenis = lenisRef.current;
+      // The zoom covers more than a screen, so it takes a little longer.
+      const screens = Math.abs(y - window.scrollY) / window.innerHeight;
+      const duration = clamp(screens, 0.72, 1.35);
       snapping = true;
-      if (lenis) lenis.scrollTo(y, { duration: 0.72, lock: true });
+      settledAt = y;
+      if (lenis) lenis.scrollTo(y, { duration, lock: true });
       else window.scrollTo({ top: y, behavior: "smooth" });
       window.setTimeout(() => {
         snapping = false;
-      }, 780);
+      }, duration * 1000 + 60);
     };
 
     const settle = () => {
@@ -151,8 +163,11 @@ export default function HomeScroll() {
       }
       snaps = collectSnaps();
       const y = window.scrollY;
-      const target = nearest(snaps, y);
-      if (Math.abs(target - y) < 3) return;
+      const target = settlePoint(snaps, y, settledAt);
+      if (Math.abs(target - y) < 3) {
+        settledAt = target;
+        return;
+      }
       scrollTo(target);
     };
 
@@ -195,8 +210,6 @@ export default function HomeScroll() {
         tween.scrollTrigger?.kill();
         tween.revert();
       });
-      heroTween?.scrollTrigger?.kill();
-      heroTween?.kill();
     };
   }, []);
 

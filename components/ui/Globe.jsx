@@ -128,7 +128,7 @@ export default function Globe({ label, city }) {
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType === "touch" };
       canvas.setPointerCapture(e.pointerId);
       root.dataset.dragging = "true";
-      // The embedded form would otherwise swallow the rest of the drag.
+      // Keeps the text around the globe from being selected during the drag.
       document.documentElement.dataset.globeDrag = "true";
     };
     const onMove = (e) => {

@@ -1,38 +1,35 @@
 HERO FILM: SOURCES AND LICENCES
-Checked on December 26, 2026. In order of appearance.
+Checked on December 29, 2026. In order of appearance. Every shot is Montreal,
+cut from the 3840x2160 original.
 
 1. Montreal skyline at dusk, from the air
    Matthew Padilla, Pexels
    https://www.pexels.com/video/aerial-view-of-montreal-skyline-at-dusk-32976287/
-   Source used: 3840x2160.
 
-2. Montreal metro (cropped to leave out the lit advertising)
+2. Montreal metro, Saint-Laurent station
    German Korb, Pexels
    https://www.pexels.com/video/subway-train-in-action-25961809/
-   Source used: 3840x2160. People on the platform are small and not the subject.
+   Framed on the train to leave out the large advertising panels. The platform
+   on the right has a two-second exposure, so the people walking there dissolve
+   and no face can be made out. Keep that treatment if the shot is cut again.
 
 3. Montreal downtown skyline at twilight
    Matthew Padilla, Pexels
    https://www.pexels.com/video/twilight-cityscape-of-montreal-s-downtown-skyline-40253745/
-   Source used: 3840x2160.
 
-4. Towers seen from below, moving clouds
-   Magda Ehlers, Pexels. The page does not name the city: do not present it as Montreal.
-   https://www.pexels.com/video/clouds-moves-by-the-wind-over-towering-buildings-2852289/
-   Source used: 1920x1080.
+4. Montreal skyline at dusk, later in clip 1 (from 0:37)
+   Matthew Padilla, Pexels. Same page as shot 1.
 
-5. Montreal downtown skyline at twilight, later in the same clip
-   Matthew Padilla, Pexels
-   https://www.pexels.com/video/twilight-cityscape-of-montreal-s-downtown-skyline-40253745/
+5. Montreal downtown skyline at twilight, later in clip 3
+   Matthew Padilla, Pexels. Same page as shot 3.
 
 6. Montreal skyline at night
    Matthew Padilla, Pexels
    https://www.pexels.com/video/night-skyline-of-montreal-cityscape-40253746/
-   Source used: 3840x2160. Cropped to keep the lit towers and leave edge signs out of the frame.
+   Cropped to keep the lit towers and leave edge signs out of the frame.
 
-Replaced in this pass, because the earlier encodes were soft:
-- Night aerial 4696050, soft in the source itself.
-- Mixkit highway timelapse 50999, motion-blurred and not Montreal.
+Replaced on December 29, 2026: towers seen from below (Magda Ehlers, Pexels
+2852289). Its source was 1920x1080, and the city was not named.
 
 LICENCES
 Pexels: https://www.pexels.com/license/
@@ -40,8 +37,33 @@ Pexels: https://www.pexels.com/license/
   Not allowed: implying endorsement, reselling unaltered copies.
 
 All clips were trimmed, cropped, graded toward the brand green and muted.
-Desktop delivery is 1920x1080. Mobile delivery is 1080x1920.
-Do not caption the towers shot as Montreal.
+
+INTRO FILM (MISSION AND VISION): SOURCE AND LICENCE
+Checked on December 29, 2026. Files: intro-*.mp4 and intro-poster-*.webp.
+
+City lights at night, filmed from the International Space Station
+   NASA, "Earth in 4K - Space Station Expedition 67-68 Edition"
+   NASA ID: jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition
+   https://images.nasa.gov/details/jsc2023m000111_Earth_in_4K_Space_Station_Expedition_67_68_Edition
+   Source used: 4176x2784, about 106 Mbit/s. Extract from 42:52 to 43:05, turned
+   180 degrees so the horizon is on top, cropped, slowed down 1.25 times, lightly
+   denoised, graded toward the brand green, muted, and crossfaded into a loop.
+   No people. The site does not name the places shown: do not caption them, and
+   do not present them as Montreal.
+Terms: https://www.nasa.gov/nasa-brand-center/images-and-media/
+  NASA content is generally not subject to copyright in the United States.
+  NASA should be acknowledged as the source, and no endorsement implied.
+  The credit is in the site's legal notice.
+Replaced on December 29, 2026: Expedition 65 Edition (jsc2022m000172). Its
+source was heavily compressed, so the haze broke into blocks on a full screen.
+
+VERSIONS (HERO AND INTRO)
+*-desktop-large-av1.mp4, *-desktop-large-hevc.mp4: big or dense screens
+  (hero 2560x1440, intro 2880x1620).
+*-desktop-av1.mp4, *-desktop.mp4 (H.264): 1920x1080.
+*-mobile-av1.mp4, *-mobile-hevc.mp4, *-mobile.mp4 (H.264): 1080x1920.
+AV1 and HEVC are 10-bit. HEVC is for Apple devices that cannot play AV1.
+The posters are the first frames.
 
 MEDIA PAGE CLIPS: SOURCES AND LICENCES
 Checked on December 27, 2026. These play on the camera screen of the /media hero.

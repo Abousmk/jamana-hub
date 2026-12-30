@@ -58,7 +58,7 @@ function formatClock(minute, lang) {
     const h12 = hour % 12 || 12;
     return `${h12}:${parts.minute} ${hour < 12 ? "a.m." : "p.m."}`;
   }
-  return `${hour} h ${parts.minute}`;
+  return `${hour}\u00a0h\u00a0${parts.minute}`;
 }
 
 function backToTop() {
@@ -172,7 +172,7 @@ export default function Footer() {
               <span className="footer-live-text">{done ? f.statusDone : f.status}</span>
             </p>
             <p className="footer-clock">
-              <span className="sr-only">{f.clockLabel}: </span>
+              <span className="sr-only">{f.clockLabel}{lang === "fr" ? "\u00a0: " : ": "}</span>
               <span aria-hidden="true">{f.clockCity}</span>{" "}
               <time dateTime={minute != null ? new Date(minute * MINUTE).toISOString() : undefined}>
                 {minute != null ? formatClock(minute, lang) : "\u00a0"}

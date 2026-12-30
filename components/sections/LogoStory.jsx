@@ -320,10 +320,7 @@ export default function LogoStory() {
                 </div>
               ))}
             </dl>
-            <div className="story-source">
-              <p>{stats.source}</p>
-              <p>{stats.rezo}</p>
-            </div>
+            <p className="story-source">{stats.source}</p>
           </div>
         </div>
       </div>

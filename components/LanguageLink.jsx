@@ -11,7 +11,7 @@ const OTHER = {
 };
 
 /** Link to the current page in the other language. */
-export default function LanguageLink({ short = false }) {
+export default function LanguageLink({ short = false, className = "quiet-link" }) {
   const { lang } = useLang();
   const pathname = usePathname() || "/";
   const other = OTHER[lang];
@@ -28,7 +28,7 @@ export default function LanguageLink({ short = false }) {
           /* storage can be blocked; the link still works */
         }
       }}
-      className="quiet-link"
+      className={className}
     >
       {short ? (
         <>

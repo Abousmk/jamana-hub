@@ -24,7 +24,7 @@ function subscribeIntro() {
 
 /** Short first-load overlay: emblem + 0–100, then the site. */
 export default function Loader() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const shouldShow = useSyncExternalStore(
     subscribeIntro,
     () => !shouldSkipIntro(),
@@ -92,7 +92,7 @@ export default function Loader() {
       data-leaving={leaving}
       role="status"
       aria-live="polite"
-      aria-label={`${t.loader.label} ${progress}%`}
+      aria-label={`${t.loader.label} ${progress}${lang === "fr" ? "\u00a0" : ""}%`}
     >
       {/* Native img so the mark is visible on the first loader frame. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
